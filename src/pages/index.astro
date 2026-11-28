@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import ClientMarquee from '../components/ClientMarquee.astro';
 import { projects, siteImages } from '../data/projects';
 import { CORE_VALUES, FOUNDER_NAME, FOUNDER_TITLE } from '../data/site';
 import portrait from '../assets/shafeeqIcon.png';
@@ -58,8 +59,8 @@ const showcase = [...featured, bySlug('grillmass-party-hall'), bySlug('shafi-res
 const showcaseSpans = ['lg:col-span-6', 'lg:col-span-3', 'lg:col-span-3', 'lg:col-span-3', 'lg:col-span-3', 'lg:col-span-6'];
 ---
 <Base
-  title="ADASH ARCHITECTS | Architecture studio in Puttur, Karnataka"
-  description="Adash Architects is an architecture and interior design studio in Puttur, Karnataka, creating meaningful spaces rooted in both functionality and aesthetics."
+  title="ADASH ARCHITECTS | Architecture studio in Bengaluru and Puttur, Karnataka"
+  description="Adash Architects is an architecture and interior design studio in Bengaluru and Puttur, Karnataka, creating meaningful spaces rooted in both functionality and aesthetics."
   overHero
 >
   <!-- Hero: an inset photo card with the headline, services and a strip of featured projects. -->
@@ -264,6 +265,9 @@ const showcaseSpans = ['lg:col-span-6', 'lg:col-span-3', 'lg:col-span-3', 'lg:co
       </div>
     </div>
   </section>
+
+  <!-- Proud clients -->
+  <ClientMarquee />
 </Base>
 
 <style>

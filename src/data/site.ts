@@ -1,13 +1,12 @@
 export const SITE = {
   name: 'ADASH ARCHITECTS',
   url: 'https://adasharchitects.com',
-  address: {
-    street: 'Maril',
-    city: 'Puttur',
-    region: 'Karnataka',
-    country: 'India',
-    countryCode: 'IN',
-  },
+  country: 'India',
+  countryCode: 'IN',
+  offices: [
+    { area: 'Thanisandra', city: 'Bengaluru', region: 'Karnataka' },
+    { area: 'Maril', city: 'Puttur', region: 'Karnataka' },
+  ],
   phoneDisplay: '+91 9480364510',
   phoneHref: 'tel:+919480364510',
   email: 'info@adasharchitects.com',
@@ -20,6 +19,21 @@ export const SITE = {
 // and "Shafeeq Ahmed". This constant is the only place it needs to change.
 export const FOUNDER_NAME = 'Shafeeq Ahmed';
 export const FOUNDER_TITLE = 'Founder & Principal Architect';
+
+export type Office = (typeof SITE.offices)[number];
+export const officeMapHref = (o: Office) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${o.area}, ${o.city}, ${o.region}`)}`;
+
+// Shown in the "Proud clients" slider. Add `logo` (a path inside /public) to show a logo
+// instead of the name; logos are shown in greyscale to match the site.
+export const CLIENTS: { name: string; detail: string; logo?: string }[] = [
+  { name: 'Medland Specialty Hospital', detail: 'Healthcare · Sampya' },
+  { name: 'Kammadi Islamic Center', detail: 'Institutional · Sampya' },
+  { name: 'Vellora Gold & Diamonds', detail: 'Retail · Uppinangady' },
+  { name: 'First Motors', detail: 'Automobile showroom' },
+  { name: 'Grillmass Party Hall', detail: 'Hospitality' },
+  { name: 'Cherkala Car Wash & Café', detail: 'Commercial · Kasaragod' },
+];
 
 export const NAV = [
   { label: 'Home', href: '/' },

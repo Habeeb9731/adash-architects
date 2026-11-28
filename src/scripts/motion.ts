@@ -83,7 +83,12 @@ if (reduced) {
   // on a half-loaded image. Never wait more than 0.6s.
   const heroImg = document.querySelector<HTMLImageElement>('[data-hero-photo] img');
   const ready = heroImg ? heroImg.decode().catch(() => {}) : Promise.resolve();
-  Promise.race([ready, new Promise((r) => setTimeout(r, 600))]).then(() => {
+  // When the logo intro is playing, start as its screen begins to fade.
+  const introDelay = root.classList.contains('intro') ? 1450 : 0;
+  Promise.all([
+    Promise.race([ready, new Promise((r) => setTimeout(r, 600))]),
+    new Promise((r) => setTimeout(r, introDelay)),
+  ]).then(() => {
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-loaded')));
   });
 

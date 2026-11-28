@@ -1,0 +1,71 @@
+---
+import { CLIENTS } from '../data/site';
+---
+<!-- "Proud clients": an endless, slowly moving row of client logos (or names until logos
+     are added in src/data/site.ts). Pauses on hover; holds still with reduced motion. -->
+<section class="section !pt-0" aria-labelledby="clients-heading">
+  <div class="wrap">
+    <div class="grid gap-6 lg:grid-cols-12">
+      <p class="lg:col-span-4" data-reveal><span class="chip text-ink">Our clients</span></p>
+      <div class="lg:col-span-8" data-reveal>
+        <h2 id="clients-heading" class="heading max-w-[17em]" data-split>Proud to work with <span class="soft">businesses and institutions across the region</span></h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee mt-14 lg:mt-20" data-reveal>
+    <!-- The list appears twice so the loop is seamless; the copy is hidden from screen readers. -->
+    <div class="marquee-track">
+      {[0, 1].map((copy) => (
+        <ul class="marquee-list" aria-hidden={copy === 1 ? 'true' : undefined} aria-label={copy === 0 ? 'Clients' : undefined}>
+          {CLIENTS.map((client) => (
+            <li class="client">
+              {client.logo ? (
+                <img src={client.logo} alt={client.name} loading="lazy" class="max-h-14 w-auto max-w-[180px] object-contain grayscale" />
+              ) : (
+                <span class="text-center">
+                  <span class="block text-[19px] font-semibold leading-tight tracking-[-0.02em]">{client.name}</span>
+                  <span class="mt-1.5 block text-[12px] text-muted">{client.detail}</span>
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .marquee {
+    overflow: hidden;
+    /* Fade the row out at both edges. */
+    -webkit-mask: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 38s linear infinite;
+  }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .marquee-list { display: flex; gap: 16px; padding-right: 16px; }
+  .client {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 280px;
+    height: 120px;
+    padding: 0 24px;
+    border-radius: 20px;
+    background: var(--color-panel);
+  }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { -webkit-mask: none; mask: none; }
+    .marquee-track { animation: none; width: auto; }
+    .marquee-list { flex-wrap: wrap; justify-content: center; padding-inline: var(--gutter); }
+    .marquee-list[aria-hidden] { display: none; }
+  }
+</style>

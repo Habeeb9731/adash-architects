@@ -3,21 +3,25 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import { siteImages } from '../data/projects';
-import { SITE } from '../data/site';
+import { SITE, officeMapHref } from '../data/site';
 
-const addressLine = `${SITE.address.street}, ${SITE.address.city}, ${SITE.address.region}, ${SITE.address.country}`;
-const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${SITE.address.street}, ${SITE.address.city}, ${SITE.address.region}`)}`;
 
 const channels = [
   { label: 'Call', value: SITE.phoneDisplay, href: SITE.phoneHref, note: 'Speak to the studio directly.' },
   { label: 'WhatsApp', value: 'Chat on WhatsApp', href: SITE.whatsappHref, note: 'Message us and we’ll reply on WhatsApp.', external: true },
   { label: 'Email', value: SITE.email, href: `mailto:${SITE.email}`, note: 'Tell us about your project, site and timeline.' },
-  { label: 'Visit', value: `${SITE.address.street}, ${SITE.address.city}`, href: mapHref, note: `${SITE.address.region}, ${SITE.address.country}. Opens in Google Maps.`, external: true },
+  ...SITE.offices.map((o) => ({
+    label: `Visit ${o.city}`,
+    value: `${o.area}, ${o.city}`,
+    href: officeMapHref(o),
+    note: `${o.region}, ${SITE.country}. Opens in Google Maps.`,
+    external: true,
+  })),
 ];
 ---
 <Base
   title="Contact Us | ADASH ARCHITECTS"
-  description="Contact Adash Architects in Maril, Puttur, Karnataka. Call +91 9480364510 or email info@adasharchitects.com about your project."
+  description="Contact Adash Architects in Bengaluru and Puttur, Karnataka. Call +91 9480364510 or email info@adasharchitects.com about your project."
   overHero
 >
   <PageHero
@@ -39,9 +43,9 @@ const channels = [
     </div>
 
     <address slot="aside" class="hidden w-[300px] rounded-[10px] bg-white p-5 not-italic text-ink lg:block">
-      <span class="eyebrow text-muted">Our office</span>
-      <span class="mt-4 block text-[20px] uppercase leading-[1.05] tracking-[-0.03em]">{SITE.name}</span>
-      <span class="mt-3 block text-[13px] leading-relaxed text-muted">{addressLine}</span>
+      <span class="eyebrow text-muted">Our offices</span>
+      <span class="mt-4 block text-[20px] leading-[1.1] tracking-[-0.03em]">{SITE.name}</span>
+      {SITE.offices.map((o) => <span class="mt-3 block text-[13px] leading-relaxed text-muted">{o.area}, {o.city}, {o.region}</span>)}
     </address>
   </PageHero>
 

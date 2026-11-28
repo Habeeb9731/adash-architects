@@ -110,10 +110,8 @@
   .statement { font-size: clamp(1.5rem, 2.35vw, 2.125rem); line-height: 1.22; letter-spacing: -0.025em; }
   .stat { font-size: clamp(2.75rem, 4.6vw, 4.25rem); line-height: 1; letter-spacing: -0.05em; }
 
-  /* Section labels read like [ABOUT US]. The brackets are hidden from screen readers. */
-  .eyebrow { font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.4; }
-  .eyebrow::before { content: "[" / ""; }
-  .eyebrow::after { content: "]" / ""; }
+  /* Small uppercase section labels. */
+  .eyebrow { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.4; }
 
   /* Pill button with a round arrow chip on the right. */
   .cta {

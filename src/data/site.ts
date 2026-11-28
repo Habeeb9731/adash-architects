@@ -27,7 +27,7 @@ export const officeMapHref = (o: Office) =>
 // Shown in the "Proud clients" slider. Add `logo` (a path inside /public) to show a logo
 // instead of the name; logos are shown in greyscale to match the site.
 export const CLIENTS: { name: string; detail: string; logo?: string }[] = [
-  { name: 'Medland Specialty Hospital', detail: 'Healthcare · Sampya' },
+  { name: 'Medland Speciality Hospital', detail: 'Healthcare · Sampya', logo: '/images/clients/medland.png' },
   { name: 'Kammadi Islamic Center', detail: 'Institutional · Sampya' },
   { name: 'Vellora Gold & Diamonds', detail: 'Retail · Uppinangady' },
   { name: 'First Motors', detail: 'Automobile showroom' },

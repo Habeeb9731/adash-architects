@@ -75,8 +75,7 @@
   .panel { margin-inline: 12px; border-radius: var(--radius-panel); }
   @media (min-width: 640px) { .panel { margin-inline: 16px; } }
 
-  /* Glass surfaces. Every browser gets the tint, soft inner highlights and a frosted blur;
-     src/scripts/liquid-glass.ts adds real refraction in Chromium. */
+  /* Frosted glass surfaces: a light tint, a soft inner glow and a backdrop blur. */
   .glass {
     position: relative;
     background: rgb(var(--glass-tint, 255 255 255) / var(--glass-alpha, 0.08));

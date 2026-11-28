@@ -66,7 +66,8 @@ const showcaseSpans = ['lg:col-span-6', 'lg:col-span-3', 'lg:col-span-3', 'lg:co
   <!-- Hero: an inset photo card with the headline, services and a strip of featured projects. -->
   <section class="hero panel relative isolate mt-3 overflow-hidden bg-ink text-white sm:mt-4" aria-labelledby="hero-heading">
     <div class="absolute inset-0 -z-10 overflow-hidden">
-      <div class="absolute inset-0" data-parallax="hero" data-hero-photo>
+      <!-- No parallax here: a moving backdrop would make the frosted cards redraw every frame. -->
+      <div class="absolute inset-0" data-hero-photo>
         <Photo image={siteImages.hero} sizes="100vw" eager class="object-[55%_center]" />
       </div>
       <div class="hero-shade absolute inset-0"></div>
@@ -83,7 +84,7 @@ const showcaseSpans = ['lg:col-span-6', 'lg:col-span-3', 'lg:col-span-3', 'lg:co
 
       <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <ul class="flex max-w-[460px] flex-wrap gap-2" aria-label="Services" data-hero-in style="--d: 650ms">
-          {services.map((s) => <li class="chip glass min-h-[38px] border-0 px-4 text-[13px] text-white" data-glass="30">{s}</li>)}
+          {services.map((s) => <li class="chip glass min-h-[38px] border-0 px-4 text-[13px] text-white">{s}</li>)}
         </ul>
 
         <div class="hero-strip w-full lg:w-[min(46vw,620px)]" data-hero-strip data-hero-in style="--d: 780ms">
@@ -96,7 +97,7 @@ const showcaseSpans = ['lg:col-span-6', 'lg:col-span-3', 'lg:col-span-3', 'lg:co
             <ul class="flex gap-3" data-strip-track aria-label="Featured projects">
               {featured.map((p) => (
                 <li class="shrink-0">
-                  <a href={`/projects/${p.slug}/`} class="strip-card glass flex w-[280px] gap-3 rounded-[18px] p-2 sm:w-[300px]" data-glass="45">
+                  <a href={`/projects/${p.slug}/`} class="strip-card glass flex w-[280px] gap-3 rounded-[18px] p-2 sm:w-[300px]">
                     <span class="relative block h-[92px] w-[112px] shrink-0 overflow-hidden rounded-[11px] bg-white/10">
                       <Photo image={p.images[0]} sizes="112px" />
                     </span>

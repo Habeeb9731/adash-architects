@@ -3,146 +3,218 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import { projects, siteImages } from '../data/projects';
-import { CORE_VALUES, FOUNDER_NAME, FOUNDER_TITLE, SITE } from '../data/site';
+import { CORE_VALUES, FOUNDER_NAME, FOUNDER_TITLE } from '../data/site';
 import portrait from '../assets/shafeeqIcon.png';
 
-// Four projects for the staggered grid, with the layout of each slot.
+const pad = (n: number) => String(n).padStart(2, '0');
+const bySlug = (slug: string) => projects.find((p) => p.slug === slug)!;
+
 const featured = projects
   .filter((p) => p.featured)
-  .sort((a, b) => a.featured! - b.featured!)
-  .slice(0, 4);
-const slots = [
-  { cls: 'md:col-span-4 md:col-start-2', aspect: 'aspect-square', sizes: '(min-width: 768px) 32vw, 92vw' },
-  { cls: 'md:col-span-5 md:col-start-7 md:mt-36', aspect: 'aspect-[4/5]', sizes: '(min-width: 768px) 40vw, 92vw' },
-  { cls: 'md:col-span-5 md:col-start-1', aspect: 'aspect-[4/5]', sizes: '(min-width: 768px) 40vw, 92vw' },
-  { cls: 'md:col-span-4 md:col-start-8 md:mt-44', aspect: 'aspect-square', sizes: '(min-width: 768px) 32vw, 92vw' },
+  .sort((a, b) => a.featured! - b.featured!);
+
+const services = ['Architecture', 'Interior design', 'Renovation', 'Concept development', 'Site execution'];
+
+// The process steps. Wording follows the live site's About page.
+const steps = [
+  {
+    title: 'Discovery & concept',
+    text: [
+      'We start by listening. Site visits, client meetings and early studies help us understand your aspirations, budget and the land itself.',
+      'From there we shape a clear concept that answers the brief.',
+    ],
+    image: bySlug('cherkala-car-wash-cafe').images[1],
+  },
+  {
+    title: 'Design & planning',
+    text: [
+      'Our team turns the concept into detailed architectural and interior design solutions.',
+      'We prepare drawings, 3D visualisations and material specifications that bring the project to life.',
+    ],
+    image: bySlug('first-motors-showroom').images[1],
+  },
+  {
+    title: 'Approvals & coordination',
+    text: [
+      'We coordinate drawings, consultants and site requirements, so decisions are resolved before work begins.',
+      'Planning stays practical, buildable and within budget.',
+    ],
+    image: bySlug('kammadi-islamic-center').images[1],
+  },
+  {
+    title: 'Execution',
+    text: [
+      'On-site coordination through to handover, with honest design and practical solutions at every stage.',
+      'The result is a space that works as well as it looks.',
+    ],
+    image: bySlug('medland-specialty-hospital').images[0],
+  },
 ];
 
-// Wording comes from the live site's About page.
-const services = [
-  { title: 'Architecture & renovation', text: 'Designs that serve people better, preserving heritage while adding modern function.' },
-  { title: 'Concept development', text: 'Client meetings that listen, understand and translate your aspirations into design.' },
-  { title: 'Interiors & facades', text: 'Interiors and facades that reflect character and clarity.' },
-  { title: 'Execution & coordination', text: 'On-site coordination, with honest design and practical solutions at every stage.' },
-];
+// Six projects for the dark panel: a wide card, then two narrow ones, mirrored on the second row.
+const showcase = [...featured, bySlug('grillmass-party-hall'), bySlug('shafi-residence')].slice(0, 6);
+const showcaseSpans = ['lg:col-span-6', 'lg:col-span-3', 'lg:col-span-3', 'lg:col-span-3', 'lg:col-span-3', 'lg:col-span-6'];
 ---
 <Base
   title="ADASH ARCHITECTS | Architecture studio in Puttur, Karnataka"
-  description="Adash Architects is an architecture studio in Puttur, Karnataka, creating meaningful spaces rooted in both functionality and aesthetics."
+  description="Adash Architects is an architecture and interior design studio in Puttur, Karnataka, creating meaningful spaces rooted in both functionality and aesthetics."
   overHero
 >
-  <!-- Hero -->
-  <section class="hero relative isolate overflow-hidden bg-ink text-white" aria-labelledby="hero-heading">
+  <!-- Hero: an inset photo card with the headline, services and a strip of featured projects. -->
+  <section class="hero panel relative isolate mt-3 overflow-hidden bg-ink text-white sm:mt-4" aria-labelledby="hero-heading">
     <div class="absolute inset-0 -z-10 overflow-hidden">
       <div class="absolute inset-0" data-parallax="hero" data-hero-photo>
-        <Photo image={siteImages.hero} sizes="100vw" eager class="object-[60%_center]" />
+        <Photo image={siteImages.hero} sizes="100vw" eager class="object-[55%_center]" />
       </div>
       <div class="hero-shade absolute inset-0"></div>
     </div>
 
-    <p class="eyebrow absolute right-[var(--gutter)] top-[92px] hidden text-white/80 sm:block sm:top-[104px]" data-hero-in style="--d: 700ms">{SITE.address.city}, {SITE.address.region}</p>
+    <div class="hero-inner flex h-full flex-col pb-5 pt-[96px] sm:pb-7 sm:pt-[112px]">
+      <div class="flex flex-1 flex-col justify-center py-8">
+        <h1 id="hero-heading" class="display max-w-[13em]" data-split style="--d: 120ms">Thoughtful architecture <span class="soft">for homes, interiors and public spaces</span></h1>
+        <a href="/projects/" class="cta mt-8 self-start" data-hero-in style="--d: 520ms">
+          Our projects
+          <span class="cta-icon"><Icon name="arrow-up-right" size={16} /></span>
+        </a>
+      </div>
 
-    <div class="wrap flex h-full flex-col justify-end pb-8 sm:pb-12 lg:pb-14">
-      <div>
-          <h1 id="hero-heading" class="display max-w-[12em]" data-split style="--d: 120ms">“Innovative design through thoughtful architecture”</h1>
-          <p class="mt-6 max-w-[44ch] text-[15px] leading-snug text-white/85" data-hero-in style="--d: 450ms">We create meaningful spaces rooted in both functionality and aesthetics, from first sketch to finished building.</p>
-          <a href="/contact/" class="cta mt-8" data-hero-in style="--d: 560ms">
-            Start a project
-            <span class="cta-icon"><Icon name="arrow-right" size={16} /></span>
-          </a>
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <ul class="flex max-w-[460px] flex-wrap gap-2" aria-label="Services" data-hero-in style="--d: 650ms">
+          {services.map((s) => <li class="chip glass min-h-[38px] border-0 px-4 text-[13px] text-white" data-glass="30">{s}</li>)}
+        </ul>
+
+        <div class="hero-strip w-full lg:w-[min(46vw,620px)]" data-hero-strip data-hero-in style="--d: 780ms">
+          <div class="flex items-center gap-3 text-[13px] text-white/85" aria-hidden="true">
+            <span data-strip-now>01</span>
+            <span class="relative h-px flex-1 bg-white/30"><span class="strip-bar absolute inset-y-0 left-0 bg-white"></span></span>
+            <span data-strip-next>02</span>
+          </div>
+          <div class="mt-3 overflow-hidden">
+            <ul class="flex gap-3" data-strip-track aria-label="Featured projects">
+              {featured.map((p) => (
+                <li class="shrink-0">
+                  <a href={`/projects/${p.slug}/`} class="strip-card glass flex w-[280px] gap-3 rounded-[18px] p-2 sm:w-[300px]" data-glass="45">
+                    <span class="relative block h-[92px] w-[112px] shrink-0 overflow-hidden rounded-[11px] bg-white/10">
+                      <Photo image={p.images[0]} sizes="112px" />
+                    </span>
+                    <span class="flex min-w-0 flex-col justify-between py-1 pr-2">
+                      <span class="line-clamp-2 text-[14px] font-medium leading-snug">{p.name}</span>
+                      <span class="text-[12px] text-white/65">{p.type}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Featured projects -->
-  <section class="section" aria-labelledby="projects-heading">
+  <!-- Process: pick a step to see what happens in it. -->
+  <section class="section" aria-labelledby="process-heading">
     <div class="wrap">
-      <div class="flex items-start justify-between gap-6" data-reveal>
-        <h2 id="projects-heading" class="heading" data-split>Featured<br />projects</h2>
-        <p class="eyebrow mt-2 hidden shrink-0 sm:block">Our projects</p>
+      <div class="grid gap-6 lg:grid-cols-12">
+        <p class="lg:col-span-4" data-reveal><span class="chip text-ink">Our process</span></p>
+        <div class="lg:col-span-8" data-reveal>
+          <h2 id="process-heading" class="heading max-w-[17em]" data-split>A clear process, <span class="soft">from the first conversation to the final handover</span></h2>
+          <p class="mt-6 text-[16px] font-medium">Four stages, one studio</p>
+        </div>
       </div>
 
-      <ul class="mt-14 grid gap-x-6 gap-y-14 md:grid-cols-12 lg:mt-20 lg:gap-y-20">
-        {featured.map((project, i) => (
-          <li class={slots[i].cls} data-reveal>
-            <a href={`/projects/${project.slug}/`} class="group block rounded-[8px]">
-              <div class={`zoom relative overflow-hidden rounded-[8px] bg-line ${slots[i].aspect}`} data-img-reveal>
-                <Photo image={project.images[0]} sizes={slots[i].sizes} frameAspect={slots[i].aspect === 'aspect-square' ? 1 : 0.8} />
+      <div class="mt-14 grid gap-8 lg:mt-20 lg:grid-cols-12 lg:gap-6" data-tabs>
+        <div class="border-t border-line lg:col-span-7" role="tablist" aria-label="Process steps" data-stagger>
+          {steps.map((step, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`step-tab-${i}`}
+              aria-controls={`step-panel-${i}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+              class="step group grid w-full grid-cols-[48px_1fr_auto] items-center gap-4 border-b border-line px-3 py-4 text-left sm:grid-cols-[72px_1fr_auto] sm:px-4 sm:py-5"
+            >
+              <span class="text-[17px] text-soft">{pad(i + 1)}</span>
+              <span class="text-[clamp(1.05rem,1.5vw,1.3rem)] font-medium tracking-[-0.015em]">{step.title}</span>
+              <span class="step-icon inline-flex size-11 items-center justify-center rounded-full bg-ink text-white transition-colors">
+                <Icon name="arrow-up-right" size={18} />
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <div class="lg:col-span-5">
+          {steps.map((step, i) => (
+            <div id={`step-panel-${i}`} role="tabpanel" aria-labelledby={`step-tab-${i}`} hidden={i !== 0}>
+              <div class="relative aspect-[16/10] overflow-hidden rounded-[18px] bg-line">
+                <Photo image={step.image} sizes="(min-width: 1024px) 38vw, 94vw" />
               </div>
-              <div class="mt-3 flex items-baseline justify-between gap-4">
-                <h3 class="text-[15px] tracking-[-0.01em] group-hover:underline underline-offset-4">{project.name}</h3>
-                <span class="shrink-0 text-[12px] uppercase tracking-[0.04em] text-muted">{project.type}</span>
+              <div class="mt-6 max-w-[46ch] space-y-3 text-[14px] leading-relaxed text-muted">
+                {step.text.map((t) => <p>{t}</p>)}
               </div>
-            </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects: a dark panel of photo cards. -->
+  <section class="panel section bg-graphite text-white" aria-labelledby="projects-heading">
+    <div class="wrap">
+      <div class="grid gap-6 lg:grid-cols-12">
+        <p class="lg:col-span-4" data-reveal><span class="chip">Our projects</span></p>
+        <div class="lg:col-span-8" data-reveal>
+          <h2 id="projects-heading" class="heading max-w-[17em]" data-split>Architecture where form <span class="soft">meets function,</span> in every brief</h2>
+          <p class="mt-6 text-[16px] font-medium">What we’ve brought to life:</p>
+        </div>
+      </div>
+
+      <ul class="mt-14 grid gap-4 md:grid-cols-2 lg:mt-20 lg:grid-cols-12 lg:gap-5" data-stagger>
+        {showcase.map((project, i) => (
+          <li class={showcaseSpans[i]}>
+            <ProjectCard
+              project={project}
+              accent={i === 0}
+              class="h-[440px] lg:h-[500px]"
+              sizes={showcaseSpans[i] === 'lg:col-span-6' ? '(min-width: 1024px) 48vw, (min-width: 768px) 46vw, 94vw' : '(min-width: 1024px) 24vw, (min-width: 768px) 46vw, 94vw'}
+            />
           </li>
         ))}
       </ul>
 
-      <div class="mt-16 flex justify-center lg:mt-20">
-        <a href="/projects/" class="cta cta-dark">
-          View all projects
+      <div class="mt-12 flex justify-center lg:mt-16">
+        <a href="/projects/" class="cta">
+          View all {projects.length} projects
           <span class="cta-icon"><Icon name="arrow-right" size={16} /></span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- About -->
-  <section class="section !pt-0" aria-labelledby="about-heading">
-    <div class="wrap">
-      <div class="flex items-start justify-between gap-6" data-reveal>
-        <h2 id="about-heading" class="heading max-w-[13em]" data-split><span class="inline-block w-[1.1em]" aria-hidden="true"></span>We turn visions into inspiring spaces —</h2>
-        <p class="eyebrow mt-2 hidden shrink-0 sm:block">About us</p>
-      </div>
-
-      <div class="mt-12 grid gap-8 lg:mt-16 lg:grid-cols-12 lg:items-end lg:gap-6" data-reveal>
-        <div class="order-last lg:order-none lg:col-span-4">
-          <a href="/about/" class="cta cta-dark">
-            Learn more
-            <span class="cta-icon"><Icon name="arrow-right" size={16} /></span>
-          </a>
-        </div>
-        <div class="zoom relative aspect-[4/3] overflow-hidden rounded-[8px] bg-line lg:col-span-4" data-img-reveal>
-          <Photo image={siteImages.pairLarge} sizes="(min-width: 1024px) 32vw, 92vw" />
-        </div>
-        <div class="space-y-5 text-[15px] leading-relaxed text-muted lg:col-span-4 lg:pl-4">
-          <p>We transform visions into tangible, inspiring spaces: functional, sustainable and deeply connected to their environment and the people who inhabit them.</p>
-          <p>Great architecture is a dialogue. We listen, understand and translate your aspirations into designs, with meticulous attention to detail and a collaborative approach.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Services row -->
-  <section class="wrap pb-[72px] lg:pb-[120px]" aria-labelledby="services-heading">
-    <h2 id="services-heading" class="eyebrow">What we do</h2>
-    <ul class="mt-8 grid gap-x-6 gap-y-12 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
-      {services.map((s, i) => (
-        <li>
-          <h3 class="text-[13px] tracking-normal">{s.title}</h3>
-          <p class="stat mt-4" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
-          <p class="mt-4 max-w-[30ch] text-[13px] leading-relaxed text-muted">{s.text}</p>
-        </li>
-      ))}
-    </ul>
-  </section>
-
   <!-- Core values -->
-  <section class="section bg-ink text-white" aria-labelledby="values-heading">
+  <section class="section" aria-labelledby="values-heading">
     <div class="wrap">
-      <div class="flex items-start justify-between gap-6" data-reveal>
-        <h2 id="values-heading" class="heading" data-split>Why choose us</h2>
-        <p class="eyebrow mt-2 hidden shrink-0 text-white/60 sm:block">Core values</p>
+      <div class="grid gap-6 lg:grid-cols-12">
+        <p class="lg:col-span-4" data-reveal><span class="chip text-ink">Why choose us</span></p>
+        <div class="lg:col-span-8" data-reveal>
+          <h2 id="values-heading" class="heading max-w-[17em]" data-split>Five values <span class="soft">that shape every project we take on</span></h2>
+        </div>
       </div>
-      <p class="mt-6 max-w-[40ch] text-white/70" data-reveal>We strive to listen, understand and translate your aspirations into designs that exceed expectations.</p>
 
-      <ul class="mt-14 border-t border-white/15 lg:mt-20" data-stagger>
+      <ul class="mt-14 grid gap-4 sm:grid-cols-2 lg:mt-20 lg:grid-cols-5" data-stagger>
         {CORE_VALUES.map((value, i) => (
-          <li class="grid gap-3 border-b border-white/15 py-7 md:grid-cols-12 md:items-baseline md:gap-6 lg:py-9">
-            <span class="text-[12px] text-white/50 md:col-span-1" aria-hidden="true">[{String(i + 1).padStart(2, '0')}]</span>
-            <h3 class="text-[clamp(1.6rem,2.8vw,2.5rem)] uppercase leading-none tracking-[-0.04em] md:col-span-5">{value.title}</h3>
-            <p class="max-w-[46ch] text-[14px] text-white/65 md:col-span-5 md:col-start-8">{value.text}</p>
+          <li class="flex min-h-[260px] flex-col justify-between rounded-[20px] bg-panel p-6">
+            <div class="flex items-start justify-between">
+              <span class="text-[15px] text-soft">{pad(i + 1)}</span>
+              <span class="inline-flex size-11 items-center justify-center rounded-full bg-ink text-white"><Icon name={value.icon} size={19} /></span>
+            </div>
+            <div>
+              <h3 class="text-[19px] font-semibold tracking-[-0.02em]">{value.title}</h3>
+              <p class="mt-2 text-[13.5px] leading-relaxed text-muted">{value.text}</p>
+            </div>
           </li>
         ))}
       </ul>
@@ -150,7 +222,7 @@ const services = [
   </section>
 
   <!-- Feature image -->
-  <section class="feature relative isolate overflow-hidden text-white" aria-labelledby="lasting-heading">
+  <section class="feature panel relative isolate overflow-hidden text-white" aria-labelledby="lasting-heading">
     <div class="absolute inset-0 -z-10 overflow-hidden">
       <div class="absolute inset-x-0 -inset-y-[12%]" data-parallax="0.12">
         <Photo image={siteImages.feature} sizes="100vw" />
@@ -158,14 +230,14 @@ const services = [
       <div class="feature-shade absolute inset-0"></div>
     </div>
     <div class="wrap flex h-full items-end pb-10 lg:pb-16">
-      <h2 id="lasting-heading" class="heading max-w-[14em]" data-split>Every project is a chance to contribute something lasting</h2>
+      <h2 id="lasting-heading" class="heading max-w-[15em]" data-split>Every project is a chance <span class="soft">to contribute something lasting</span></h2>
     </div>
   </section>
 
   <!-- Founder -->
   <section class="section" aria-labelledby="founder-heading">
     <div class="wrap grid items-end gap-10 md:grid-cols-12 md:gap-6">
-      <div class="w-full max-w-[360px] overflow-hidden rounded-[8px] md:col-span-4" data-img-reveal>
+      <div class="w-full max-w-[360px] overflow-hidden rounded-[20px] md:col-span-4" data-img-reveal>
         <Image
           src={portrait}
           alt={`Portrait of ${FOUNDER_NAME}`}
@@ -177,11 +249,11 @@ const services = [
         />
       </div>
       <div class="md:col-span-7 md:col-start-6" data-reveal>
-        <p class="eyebrow">The founder</p>
-        <blockquote class="statement mt-6 [text-wrap:pretty]">“My commitment lies in honest design, practical solutions, and a deep respect for the craft of architecture.”</blockquote>
+        <span class="chip text-ink">The founder</span>
+        <blockquote class="statement mt-6 font-medium [text-wrap:pretty]">“My commitment lies in honest design, practical solutions, <span class="soft">and a deep respect for the craft of architecture.”</span></blockquote>
         <div class="mt-8 flex flex-wrap items-end justify-between gap-6 border-t border-line pt-6">
           <div>
-            <h2 id="founder-heading" class="text-[17px] uppercase tracking-[-0.01em]">{FOUNDER_NAME}</h2>
+            <h2 id="founder-heading" class="text-[17px] font-semibold tracking-[-0.01em]">{FOUNDER_NAME}</h2>
             <p class="mt-1 text-sm text-muted">{FOUNDER_TITLE}</p>
           </div>
           <a href="/about/" class="cta cta-dark">
@@ -195,15 +267,111 @@ const services = [
 </Base>
 
 <style>
-  .hero { height: 100svh; min-height: 640px; max-height: 1000px; }
+  .hero { height: calc(100svh - 24px); min-height: 640px; max-height: 980px; }
+  .hero-inner { padding-inline: clamp(20px, 3.2vw, 48px); }
   /* Keeps white text readable whatever photo sits behind it. */
   .hero-shade {
     background:
-      linear-gradient(to bottom, rgb(10 10 12 / 0.55) 0, rgb(10 10 12 / 0.2) 22%, rgb(10 10 12 / 0.25) 45%, rgb(10 10 12 / 0.82) 100%),
-      rgb(10 10 12 / 0.12);
+      linear-gradient(100deg, rgb(10 10 12 / 0.55) 0, rgb(10 10 12 / 0.2) 45%, rgb(10 10 12 / 0) 70%),
+      linear-gradient(to bottom, rgb(10 10 12 / 0.55) 0, rgb(10 10 12 / 0.15) 40%, rgb(10 10 12 / 0.1) 60%, rgb(10 10 12 / 0.7) 100%);
   }
-  .feature { height: 86svh; min-height: 480px; max-height: 900px; }
+  .strip-card { --glass-alpha: 0.1; transition: background-color 0.3s ease; }
+  .strip-card:hover { --glass-alpha: 0.2; }
+  .strip-bar { width: 0; }
+  .strip-bar.is-running { animation: strip-fill var(--strip-ms, 5000ms) linear forwards; }
+  @keyframes strip-fill { to { width: 100%; } }
+
+  .step { border-radius: 14px; transition: background-color 0.25s ease; }
+  .step:hover { background: rgb(0 0 0 / 0.035); }
+  .step[aria-selected='true'] { background: #e6e6e6; border-bottom-color: transparent; }
+  .step[aria-selected='true'] .step-icon { background: #fff; color: var(--color-ink); }
+
+  .feature { height: 80svh; min-height: 460px; max-height: 820px; }
   .feature-shade {
     background: linear-gradient(to bottom, rgb(10 10 12 / 0) 35%, rgb(10 10 12 / 0.75) 100%);
   }
 </style>
+
+<script>
+  // Process steps: a simple accessible tab list (click, or arrow keys to move).
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const select = (i: number, focus = false) => {
+      tabs.forEach((tab, j) => {
+        const on = i === j;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        document.getElementById(tab.getAttribute('aria-controls')!)!.hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (e) => {
+        const n = tabs.length;
+        const to = ({ ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: n - 1 } as Record<string, number>)[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        select((to + n) % n, true);
+      });
+    });
+  });
+
+  // Hero strip: moves to the next featured project every few seconds, looping forever.
+  // Pauses on hover or focus; stays still when reduced motion is requested.
+  const strip = document.querySelector<HTMLElement>('[data-hero-strip]');
+  const track = strip?.querySelector<HTMLElement>('[data-strip-track]');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (strip && track && track.children.length > 1 && !reduced) {
+    const total = track.children.length;
+    const now = strip.querySelector('[data-strip-now]')!;
+    const next = strip.querySelector('[data-strip-next]')!;
+    const bar = strip.querySelector<HTMLElement>('.strip-bar')!;
+    const ms = 5000;
+    const pad = (n: number) => String(n).padStart(2, '0');
+    let index = 0;
+    let timer = 0;
+
+    const label = () => {
+      now.textContent = pad(index + 1);
+      next.textContent = pad(((index + 1) % total) + 1);
+    };
+    const runBar = () => {
+      bar.classList.remove('is-running');
+      void bar.offsetWidth;
+      bar.style.setProperty('--strip-ms', `${ms}ms`);
+      bar.classList.add('is-running');
+    };
+    const advance = () => {
+      const first = track.firstElementChild as HTMLElement;
+      const shift = first.getBoundingClientRect().width + 12;
+      track.style.transition = 'transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
+      track.style.transform = `translateX(${-shift}px)`;
+      track.addEventListener('transitionend', function done() {
+        track.removeEventListener('transitionend', done);
+        track.style.transition = 'none';
+        track.append(first);
+        track.style.transform = 'none';
+      });
+      index = (index + 1) % total;
+      label();
+      runBar();
+    };
+    const start = () => {
+      clearInterval(timer);
+      timer = window.setInterval(advance, ms);
+      runBar();
+    };
+    const stop = () => {
+      clearInterval(timer);
+      bar.classList.remove('is-running');
+    };
+    strip.addEventListener('mouseenter', stop);
+    strip.addEventListener('mouseleave', start);
+    strip.addEventListener('focusin', stop);
+    strip.addEventListener('focusout', start);
+    label();
+    // Wait for the hero to finish arriving before the strip starts moving.
+    setTimeout(start, 1200);
+  }
+</script>

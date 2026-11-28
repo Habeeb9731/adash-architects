@@ -40,7 +40,7 @@ const ratio = (file: string) => sizes[file].width / sizes[file].height;
   description={`${project.name}: ${project.subtitle}. A project by Adash Architects.`}
   overHero
 >
-  <PageHero image={cover} title={project.name} label={`Project ${pad(index + 1)} / ${pad(projects.length)}`} intro={project.subtitle}>
+  <PageHero image={cover} title={project.name} label={`Project ${pad(index + 1)} / ${pad(projects.length)}`} intro={project.subtitle.split(/\s*\|\s*/).join(' · ')}>
     <a href="/projects/" class="cta mt-8">
       All projects
       <span class="cta-icon"><Icon name="arrow-right" size={16} class="rotate-180" /></span>
@@ -80,7 +80,7 @@ const ratio = (file: string) => sizes[file].width / sizes[file].height;
         {rows.map((row) =>
           row.wide ? (
             <div
-              class="zoom relative overflow-hidden rounded-[8px] bg-line"
+              class="zoom relative overflow-hidden rounded-[18px] bg-line"
               style={`aspect-ratio: ${Math.max(ratio(row.images[0].file), 4 / 3)}`}
               data-img-reveal
             >
@@ -89,7 +89,7 @@ const ratio = (file: string) => sizes[file].width / sizes[file].height;
           ) : (
             <div class="grid gap-4 md:grid-cols-2 md:gap-6">
               {row.images.map((image) => (
-                <div class="zoom relative aspect-[4/3] overflow-hidden rounded-[8px] bg-line" data-img-reveal>
+                <div class="zoom relative aspect-[4/3] overflow-hidden rounded-[18px] bg-line" data-img-reveal>
                   <Photo image={image} sizes="(min-width: 768px) 46vw, 94vw" />
                 </div>
               ))}
@@ -105,10 +105,10 @@ const ratio = (file: string) => sizes[file].width / sizes[file].height;
     <a href={`/projects/${next.slug}/`} class="group wrap grid items-center gap-8 py-16 md:grid-cols-12 md:gap-6 lg:py-24">
       <div class="md:col-span-6">
         <p id="next-heading" class="eyebrow">Next project</p>
-        <p class="mt-6 text-[clamp(2rem,4.6vw,4.25rem)] uppercase leading-[0.95] tracking-[-0.05em] group-hover:underline underline-offset-[0.12em] decoration-1">{next.name}</p>
-        <p class="mt-5 text-[12px] uppercase tracking-[0.04em] text-muted">{next.subtitle}</p>
+        <p class="mt-6 text-[clamp(2rem,4.2vw,3.75rem)] font-semibold leading-[1.02] tracking-[-0.04em] group-hover:underline underline-offset-[0.12em] decoration-1">{next.name}</p>
+        <p class="mt-5 text-[14px] text-muted">{next.subtitle.split(/\s*\|\s*/).join(' · ')}</p>
       </div>
-      <div class="zoom relative aspect-[4/3] overflow-hidden rounded-[8px] bg-line md:col-span-5 md:col-start-8">
+      <div class="zoom relative aspect-[4/3] overflow-hidden rounded-[20px] bg-line md:col-span-5 md:col-start-8">
         <Photo image={next.images[0]} sizes="(min-width: 768px) 40vw, 94vw" />
       </div>
     </a>

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import Photo from '../components/Photo.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import PageHero from '../components/PageHero.astro';
 import { projects, siteImages } from '../data/projects';
 
@@ -29,38 +29,26 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <!-- Overview -->
   <section class="section !pb-0" aria-labelledby="overview-heading">
     <div class="wrap">
-      <div class="flex items-start justify-between gap-6" data-reveal>
-        <h2 id="overview-heading" class="heading max-w-[13em]" data-split><span class="inline-block w-[1.1em]" aria-hidden="true"></span>Spaces for living, working and gathering</h2>
-        <p class="eyebrow mt-2 hidden shrink-0 sm:block">{pad(projects.length)} projects</p>
+      <div class="grid gap-6 lg:grid-cols-12">
+        <p class="lg:col-span-4" data-reveal><span class="chip text-ink">{pad(projects.length)} projects</span></p>
+        <div class="lg:col-span-8" data-reveal>
+          <h2 id="overview-heading" class="heading max-w-[16em]" data-split>Spaces for living, <span class="soft">working and gathering</span></h2>
+          <ul class="mt-8 flex flex-wrap gap-2" aria-label="Project types">
+            {types.map((t) => <li class="chip min-h-[34px] border-line text-[13px] text-muted">{t}</li>)}
+          </ul>
+        </div>
       </div>
-      <ul class="mt-12 flex flex-wrap gap-2" aria-label="Project types" data-stagger>
-        {types.map((t) => <li class="rounded-full border border-line px-4 py-2 text-[12px] uppercase tracking-[0.04em]">{t}</li>)}
-      </ul>
     </div>
   </section>
 
   <!-- Project grid: each card opens the project's case study. -->
-  <section id="project-list" class="section scroll-mt-24" aria-label="Project list">
-    <ol class="wrap grid gap-x-6 gap-y-16 md:grid-cols-2 lg:gap-y-24">
+  <section id="project-list" class="section scroll-mt-24 !pt-14 lg:!pt-20" aria-label="Project list">
+    <ul class="wrap grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5" data-stagger>
       {projects.map((project, i) => (
-        <li class:list={[i % 2 === 1 && 'md:mt-24']} data-reveal>
-          <a href={`/projects/${project.slug}/`} class="group block rounded-[8px]">
-            <div class="zoom relative aspect-[4/3] overflow-hidden rounded-[8px] bg-line" data-img-reveal>
-              <Photo image={project.images[0]} sizes="(min-width: 768px) 46vw, 94vw" />
-            </div>
-            <div class="mt-5 flex items-baseline justify-between gap-6 border-b border-line pb-5">
-              <p class="text-[12px] text-muted">[{pad(i + 1)}] · <span class="uppercase tracking-[0.04em]">{project.type}</span></p>
-              <p class="text-[12px] text-muted">{pad(project.images.length)} images</p>
-            </div>
-            <h2 class="mt-5 text-[clamp(1.6rem,2.6vw,2.4rem)] uppercase leading-[0.98] tracking-[-0.045em] group-hover:underline underline-offset-[0.12em] decoration-1">{project.name}</h2>
-            <p class="mt-3 max-w-[48ch] text-[13px] leading-relaxed text-muted">{project.subtitle.split(/\s*\|\s*/).join(' · ')}</p>
-            <span class="cta cta-dark mt-6">
-              View case study
-              <span class="cta-icon"><Icon name="arrow-right" size={16} /></span>
-            </span>
-          </a>
+        <li>
+          <ProjectCard project={project} accent={i === 0} class="h-[440px] lg:h-[480px]" sizes="(min-width: 1024px) 31vw, (min-width: 768px) 46vw, 94vw" />
         </li>
       ))}
-    </ol>
+    </ul>
   </section>
 </Base>

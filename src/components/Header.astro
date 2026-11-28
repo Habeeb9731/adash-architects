@@ -5,7 +5,7 @@ import { NAV } from '../data/site';
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 ---
 <!-- A floating dark pill, centred at the top of every page. -->
-<header data-header class="site-header pointer-events-none fixed inset-x-0 top-3 z-40 flex justify-center px-4 sm:top-4">
+<header data-header class="site-header pointer-events-none fixed inset-x-0 top-6 z-40 flex justify-center px-4 sm:top-8">
   <div class="pointer-events-auto relative">
     <div class="nav-pill flex items-center gap-2 rounded-full py-1.5 pl-5 pr-1.5 text-white">
       <a href="/" class="inline-flex shrink-0 items-center rounded-[6px]" aria-label="Adash Architects, home">
@@ -13,7 +13,7 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
       </a>
 
       <nav aria-label="Primary" class="hidden md:block">
-        <ul class="ml-6 mr-3 flex items-center gap-1 text-[12.5px] uppercase tracking-[0.04em]">
+        <ul class="ml-6 mr-3 flex items-center gap-1 text-[14px] font-medium">
           {NAV.map((item) => (
             <li>
               <a
@@ -26,8 +26,9 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
         </ul>
       </nav>
 
-      <a href="/contact/" class="hidden size-9 items-center justify-center rounded-full bg-white text-ink md:inline-flex" aria-label="Start a project">
-        <Icon name="arrow-up-right" size={17} />
+      <a href="/contact/" class="hidden h-9 items-center gap-2 rounded-full bg-white pl-4 pr-1 text-[14px] font-medium text-ink md:inline-flex">
+        Book a call
+        <span class="inline-flex size-7 items-center justify-center rounded-full bg-ink text-white"><Icon name="arrow-up-right" size={15} /></span>
       </a>
 
       <button
@@ -55,14 +56,14 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
               <a
                 href={item.href}
                 aria-current={path === item.href ? 'page' : undefined}
-                class="block rounded-[12px] px-3 py-3 text-[22px] uppercase tracking-[-0.03em] hover:bg-white/10 aria-[current=page]:bg-white/12"
+                class="block rounded-[12px] px-3 py-3 text-[22px] font-medium tracking-[-0.03em] hover:bg-white/10 aria-[current=page]:bg-white/12"
               >{item.label}</a>
             </li>
           ))}
         </ul>
         <a href="/contact/" class="cta mt-3 w-full justify-between">
-          Start a project
-          <span class="cta-icon"><Icon name="arrow-right" size={16} /></span>
+          Book a call
+          <span class="cta-icon"><Icon name="arrow-up-right" size={16} /></span>
         </a>
       </nav>
     </div>
@@ -80,11 +81,8 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
     :global(.js) .site-header { transition: none; opacity: 1; transform: none; }
   }
   .nav-pill {
-    background: rgb(17 18 20 / 0.62);
-    border: 1px solid rgb(255 255 255 / 0.14);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
-    backdrop-filter: blur(16px) saturate(140%);
-    box-shadow: 0 12px 40px -16px rgb(0 0 0 / 0.45);
+    background: #0a0a0b;
+    box-shadow: 0 12px 32px -14px rgb(0 0 0 / 0.55);
   }
 </style>
 

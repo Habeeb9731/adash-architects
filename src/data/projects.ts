@@ -15,6 +15,8 @@ export interface Project {
   type: string;
   /** The discipline line under the name. */
   subtitle: string;
+  /** One or two short lines, used where the full description is too long. */
+  summary: string;
   description: string;
   /** The first image is the cover; all of them make up the case study gallery. */
   images: [SiteImage, ...SiteImage[]];
@@ -30,6 +32,7 @@ export const projects: Project[] = [
     name: 'Akarshan Villa',
     type: 'Interior',
     subtitle: 'Traditional Contemporary Residential Interior Design',
+    summary: 'Two bedrooms and a kitchen in warm timber, pairing traditional craftsmanship with modern comfort.',
     description:
       'Akarshan Villa is a residential interior project that celebrates the timeless beauty of traditional timber craftsmanship while embracing the functionality and elegance of contemporary design. The project involved the interior development of two bedrooms and a kitchen within a residence characterised by its traditional wooden architectural identity. Our design approach focused on maintaining continuity with the existing architectural language through the extensive use of timber wood, warm natural textures, and carefully coordinated finishes. The bedrooms were designed with customised wooden furniture, integrated storage solutions, and refined detailing that preserve the traditional character while introducing modern comfort. The kitchen was thoughtfully planned to incorporate contemporary functionality and efficient space utilisation without compromising the overall wooden theme. The result is a harmonious interior environment where traditional craftsmanship and modern aesthetics coexist, creating a warm, elegant, and timeless residential experience.',
     images: [
@@ -50,6 +53,7 @@ export const projects: Project[] = [
     name: 'Ashik Villa',
     type: 'Renovation',
     subtitle: 'Royal Luxury Interior Renovation',
+    summary: 'A villa renovated with royal-inspired interiors, rich finishes and refined classical detailing.',
     description:
       'Ashik Villa is a luxury residential renovation project envisioned to transform an existing villa into an elegant and sophisticated living environment inspired by royal interior aesthetics. The design concept focused on introducing a refined sense of grandeur through carefully selected materials, luxurious finishes, balanced proportions, and contemporary decorative detailing. Our approach involved reinterpreting the existing interior spaces to establish a cohesive design language that combines classical elegance with modern residential comfort. Particular attention was given to interior compositions, surface treatments, furniture integration, and the visual relationship between different spaces. The renovation was developed to enhance the villa’s architectural character while maintaining functional efficiency and comfortable living conditions. Through a combination of sophisticated material palettes, elegant detailing, and thoughtfully developed interior elements, the project creates a distinguished residential atmosphere that reflects luxury, timelessness, and contemporary refinement.',
     images: [
@@ -73,6 +77,7 @@ export const projects: Project[] = [
     name: 'Cherkala Car Wash & Café',
     type: 'Commercial',
     subtitle: 'Integrated Commercial Architecture | Site-Responsive Design',
+    summary: 'A café and car wash planned together on a steep site, turning the slope into an asset.',
     description:
       'The Cherkala Car Wash & Café is a conceptual commercial development proposed on an approximately 21–22 cent sloping site in Cherkala, Kasaragod. The project presented a distinctive architectural challenge due to the significant variation in natural ground levels, requiring a comprehensive understanding of site topography, accessibility, vehicular movement, and functional zoning. Our design approach began with detailed site analysis to identify opportunities for efficiently integrating two commercial activities within a single development. The café was strategically positioned towards the front of the property to establish an attractive and accessible commercial frontage, while the car wash facility was planned towards the rear to support efficient operational circulation. The proposed layout incorporates designated parking areas, vehicle washing zones, customer movement pathways, and anthropometrically considered functional spaces. By responding sensitively to the natural contours and establishing a clear relationship between the different activities, the design transforms a challenging terrain into a commercially efficient, functional, and architecturally engaging destination.',
     images: [
@@ -95,6 +100,7 @@ export const projects: Project[] = [
     name: 'Fayaz Bannur Residence',
     type: 'Interior',
     subtitle: 'Minimalist Residential Interior Design & Turnkey Execution',
+    summary: 'A minimalist home interior, designed and delivered turnkey, on time and within budget.',
     description:
       'The Fayaz Bannur Residence interior project reflects our commitment to creating thoughtfully designed living spaces that balance contemporary aesthetics, functional efficiency, and budget-conscious execution. The project began with a detailed understanding of the client’s specific requirements, design preferences, and financial expectations, with the primary objective of delivering a complete residential interior within an established budget. Our design philosophy centred on minimalism, efficient spatial organisation, and the intelligent selection of materials to achieve a refined appearance without unnecessary complexity. The kitchen was developed as a contemporary modular space with ergonomic planning, practical storage solutions, and efficient work zones, while bedroom wardrobes and other furniture elements were designed with clean lines, coordinated finishes, and maximum space utilisation. The project was carried through from conceptual design to complete on-site execution, with attention to material quality, workmanship, and timely delivery. Successfully completed within the agreed timeframe, the residence demonstrates how careful planning, practical design decisions, and professional execution can create an elegant and comfortable home while respecting the client’s budget.',
     images: [
@@ -117,6 +123,7 @@ export const projects: Project[] = [
     name: 'First Motors Car Showroom',
     type: 'Commercial',
     subtitle: 'Cost-Effective Commercial Architecture & Automobile Showroom Planning',
+    summary: 'A pre-owned car showroom that makes the most of a compact leased site on a tight budget.',
     description:
       'The First Motors Car Showroom project involved the architectural planning and conceptual development of a pre-owned automobile showroom within a compact leased commercial property. The client’s requirement was to establish a professionally organised vehicle sales environment while maintaining strict control over construction and development expenditure. Our architectural approach focused on maximising the available site area through efficient spatial planning, strategic functional zoning, and economical design interventions. The proposed layout incorporated a vehicle display area, administrative office, customer interaction space, dedicated vehicle delivery point, and a compact service area, all carefully arranged to support smooth vehicular circulation and operational convenience. Particular emphasis was placed on accessibility, vehicle manoeuvrability, display visibility, and the relationship between customer-facing and service-oriented spaces. Detailed three-dimensional visualisations were developed to communicate the design intent and assist the client in understanding the proposed development before execution. The project demonstrates how intelligent architectural planning can transform a limited commercial site into a practical, visually appealing, and economically viable automobile showroom.',
     images: [
@@ -132,6 +139,7 @@ export const projects: Project[] = [
     name: 'Grillmass Party Hall',
     type: 'Hospitality',
     subtitle: 'Hospitality Architecture & Contemporary Event Space Design',
+    summary: 'A flexible venue for celebrations, with warm lighting and spaces that adapt to every event.',
     description:
       'Grillmass Party Hall is a hospitality-oriented architectural project conceptualised to create an inviting, functional, and visually distinctive venue for celebrations, private gatherings, and social events. The design approach focused on developing a flexible event environment that accommodates different gathering requirements while maintaining a cohesive architectural identity. Spatial planning was undertaken with consideration for guest circulation, seating arrangements, event activities, accessibility, and the relationship between primary gathering spaces and supporting facilities. The architectural and interior design concept emphasised balanced proportions, coordinated material finishes, and a welcoming atmosphere appropriate for contemporary celebrations. Particular attention was given to creating an environment that combines aesthetic appeal with practical functionality, allowing the space to adapt to different event arrangements. Through thoughtful planning and a refined design language, the project establishes a contemporary hospitality setting intended to enhance the overall experience of guests and event organisers.',
     images: [
@@ -156,6 +164,7 @@ export const projects: Project[] = [
     name: 'Janthu Sawad Residence',
     type: 'Renovation',
     subtitle: 'Residential Renovation, Vertical Extension & Contemporary Luxury Architecture',
+    summary: 'A single-storey house renovated and extended upward into a contemporary luxury home.',
     description:
       'The Janthu Sawad Residence is a residential renovation and first-floor extension project developed to transform an existing single-storey house into a contemporary luxury residence within a constrained site. One of the primary architectural challenges was the existing ground-floor construction, which lacked a conventional column arrangement suitable for straightforward vertical expansion. The design process therefore required careful consideration of the existing structural configuration, wall alignments, and the functional requirements of the proposed additional floor. Our architectural strategy involved coordinating the first-floor layout with the existing ground-floor walls while introducing selective spatial modifications and lightweight partition systems to achieve larger, more comfortable rooms. The planning focused on improving room proportions, internal circulation, natural lighting, and overall residential functionality. The exterior architectural treatment was developed with contemporary forms, refined material combinations, and a modern luxury aesthetic to establish a completely renewed residential identity. The project illustrates how thoughtful architectural planning can enhance an existing building’s spatial and visual potential while responding to site limitations and structural constraints, subject to appropriate structural engineering verification.',
     images: [
@@ -170,6 +179,7 @@ export const projects: Project[] = [
     name: 'Kammadi Islamic Center',
     type: 'Institutional',
     subtitle: 'Institutional Master Planning | Mosque Architecture | Commercial & Educational Development',
+    summary: 'A mosque, school and commercial frontage brought together in one campus master plan.',
     description:
       'The Kammadi Islamic Center at Sampya is a comprehensive institutional redevelopment project integrating religious, educational, and commercial facilities within a unified architectural master plan. The proposal involves replacing the existing small mosque with a larger and more organised campus designed to respond to the site’s natural contours, circulation requirements, and long-term institutional vision. The architectural concept positions a commercial building along the main frontage, incorporating retail and office facilities while establishing a prominent central entrance that creates a grand architectural approach towards the mosque. Beyond the commercial frontage, the proposed mosque is designed with emphasis on natural ventilation, daylight, congregational circulation, and spatial comfort, creating a peaceful and functionally efficient religious environment. An educational block arranged in a U-shaped configuration is planned towards the rear of the campus, providing an organised learning environment with a defined internal open space. The overall master plan carefully considers topographical variations, accessibility, functional zoning, and the relationship between public, semi-public, and private spaces. The development demonstrates an integrated architectural vision in which commercial sustainability, religious identity, and educational functionality are brought together through thoughtful planning and a cohesive institutional design language.',
     images: [
@@ -192,6 +202,7 @@ export const projects: Project[] = [
     name: 'Medland Specialty Hospital, Sampya',
     type: 'Healthcare',
     subtitle: 'Healthcare Architecture | Adaptive Reuse | Hospital Planning & Architectural Consultancy',
+    summary: 'A lodging building reworked into a specialty hospital over a year and a half of consultancy.',
     description:
       'Medland Specialty Hospital, located in Sampya, Puttur, represents a comprehensive architectural adaptive reuse project involving the transformation of an existing large building, originally planned with a hotel or lodging-oriented spatial arrangement, into a functional healthcare facility. The architectural challenge was to reorganise the existing building configuration to accommodate the specialised spatial, operational, and circulation requirements of a modern hospital. Our involvement began with an extensive assessment of the existing structure and the development of functional programming, schematic bubble diagrams, departmental zoning, and spatial relationship studies. The planning process focused on systematically allocating healthcare functions across different floors while establishing appropriate relationships between clinical departments, patient areas, administrative facilities, and supporting services. Particular attention was given to differentiating public and restricted circulation, along with the functional separation of sterile, semi-sterile, and non-sterile zones to support efficient hospital operations and infection-control principles. Architectural drawings and three-dimensional visualisations were developed to communicate the proposed transformation and coordinate the design requirements. The project involved approximately one and a half years of architectural consultancy and site coordination, reflecting our commitment to detailed planning, functional efficiency, and the successful adaptation of existing buildings for complex institutional purposes.',
     images: [
@@ -215,6 +226,7 @@ export const projects: Project[] = [
     name: 'Muzammil Sagar Villa',
     type: 'Residential',
     subtitle: 'Arabic-Inspired Residential Architecture | Contemporary Single-Storey Villa',
+    summary: 'A single-storey villa that reinterprets Arabic architecture in a contemporary way.',
     description:
       'Muzammil Sagar Villa is a single-storey residential project conceptualised around the architectural elegance and distinctive identity of Arabic-inspired design. The design approach focused on interpreting traditional Arabian architectural elements through a contemporary residential language, creating a home that combines cultural character with modern functionality. The architectural composition emphasises balanced façade proportions, elegant entrance detailing, refined surface treatments, and carefully coordinated exterior finishes to establish a sophisticated visual identity. The spatial planning was developed with consideration for residential privacy, comfortable circulation, functional room relationships, and the everyday requirements of family living. By integrating traditional Arabic architectural influences with contemporary construction aesthetics, the villa achieves a harmonious balance between cultural expression and modern residential comfort. The resulting design presents a timeless architectural character that reflects elegance, individuality, and thoughtful residential planning.',
     images: [
@@ -229,6 +241,7 @@ export const projects: Project[] = [
     name: 'Naval Bambila Residence',
     type: 'Renovation',
     subtitle: 'Contemporary Residential Renovation & Architectural Transformation',
+    summary: 'A compact house given a clean, contemporary new face without rebuilding from scratch.',
     description:
       'The Naval Bambila Residence renovation project involved the architectural transformation of an existing compact single-storey house into a visually refined contemporary residence. The primary design objective was to enhance the building’s architectural identity through carefully considered renovation interventions while retaining its essential residential character. Our approach focused on improving the exterior composition through balanced façade proportions, contemporary material finishes, simplified architectural forms, and coordinated surface treatments. Rather than introducing unnecessary decorative complexity, the design emphasised clean visual lines, functional simplicity, and a cohesive modern aesthetic. The renovation concept was developed to maximise the architectural potential of the existing structure while maintaining a practical and economical approach to design. Through thoughtful material selection and carefully integrated architectural detailing, the project demonstrates how an ordinary residence can be transformed into an attractive contemporary home without requiring an entirely new building.',
     images: [
@@ -242,6 +255,7 @@ export const projects: Project[] = [
     name: 'Shafi Residence, Sampya',
     type: 'Interior',
     subtitle: 'Minimalist Residential Interior | Contemporary Wooden Theme',
+    summary: 'A warm, wood-themed interior that achieves a premium look within a controlled budget.',
     description:
       'The Shafi Residence interior project at Sampya was designed to create a warm, elegant, and contemporary residential environment through a carefully developed wooden-themed interior concept. The primary objective was to deliver aesthetically refined and functionally efficient interiors within a controlled budget, demonstrating how thoughtful material selection and intelligent detailing can achieve a premium appearance without excessive expenditure. Our design approach incorporated a coordinated combination of natural veneer finishes, decorative laminates, solid-colour laminates, and wood-inspired textures to establish a consistent interior identity. Wooden finishes were introduced as the principal design highlight, complemented by minimalist furniture compositions, clean lines, and understated contemporary detailing. Particular attention was given to customised storage solutions, efficient space utilisation, and the relationship between different materials and finishes. The overall interior was developed to maintain visual continuity while ensuring everyday practicality and comfortable residential living. The project reflects a balanced integration of natural warmth, contemporary simplicity, and cost-effective interior design.',
     images: [
@@ -263,6 +277,7 @@ export const projects: Project[] = [
     name: 'Vellora Gold Shop, Uppinangady',
     type: 'Retail',
     subtitle: 'Luxury Jewellery Retail Interior & Commercial Renovation',
+    summary: 'A retail unit transformed into an elegant jewellery showroom, inside and out.',
     description:
       'The Vellora Gold Shop project at Uppinangady involved the architectural and interior transformation of an existing commercial retail unit into a sophisticated jewellery showroom. The space had previously accommodated a different retail business, requiring a complete reinterpretation of its functional layout, visual identity, and customer experience to meet the requirements of jewellery retail. Our design approach focused on creating an elegant and commercially efficient showroom through carefully planned display areas, refined interior finishes, coordinated material combinations, and visually balanced design elements. Particular attention was given to the presentation of gold jewellery, customer circulation, display visibility, and the creation of a welcoming retail atmosphere that communicates quality and sophistication. The renovation also incorporated improvements to the exterior appearance and storefront design, establishing a cohesive relationship between the commercial façade and interior environment. Through strategic spatial planning and carefully selected design interventions, the project transforms an existing retail space into a distinctive jewellery showroom that reflects contemporary luxury, functional efficiency, and a refined commercial identity.',
     images: [

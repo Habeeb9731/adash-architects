@@ -100,17 +100,30 @@ const ratio = (file: string) => sizes[file].width / sizes[file].height;
     </section>
   )}
 
-  <!-- Next project -->
-  <section class="border-t border-line" aria-labelledby="next-heading">
-    <a href={`/projects/${next.slug}/`} class="group wrap grid items-center gap-8 py-16 md:grid-cols-12 md:gap-6 lg:py-24">
-      <div class="md:col-span-6">
-        <p id="next-heading" class="eyebrow">Next project</p>
-        <p class="mt-6 text-[clamp(2rem,4.2vw,3.75rem)] font-semibold leading-[1.02] tracking-[-0.04em] group-hover:underline underline-offset-[0.12em] decoration-1">{next.name}</p>
-        <p class="mt-5 text-[14px] text-muted">{next.subtitle.split(/\s*\|\s*/).join(' · ')}</p>
-      </div>
-      <div class="zoom relative aspect-[4/3] overflow-hidden rounded-[20px] bg-line md:col-span-5 md:col-start-8">
-        <Photo image={next.images[0]} sizes="(min-width: 768px) 40vw, 94vw" />
+  <!-- Next project: the next case study's cover fills the panel, with a shade for the text. -->
+  <section class="panel mb-3 sm:mb-4" aria-labelledby="next-heading">
+    <a href={`/projects/${next.slug}/`} class="next-card zoom group relative isolate flex overflow-hidden rounded-[var(--radius-panel)] bg-ink text-white">
+      <Photo image={next.images[0]} sizes="100vw" class="absolute inset-0 -z-10" />
+      <div class="next-shade absolute inset-0 -z-10"></div>
+      <div class="mt-auto max-w-[640px] p-6 sm:p-10 lg:p-14">
+        <p id="next-heading" class="chip chip-glass">Next project</p>
+        <p class="mt-6 text-[clamp(2.2rem,4.6vw,4.25rem)] leading-[1.04] tracking-[-0.04em]">{next.name}</p>
+        <p class="mt-4 max-w-[44ch] text-[15px] leading-relaxed text-white/85">{next.summary}</p>
+        <span class="cta mt-8">
+          View project
+          <span class="cta-icon"><Icon name="arrow-right" size={16} /></span>
+        </span>
       </div>
     </a>
   </section>
 </Base>
+
+<style>
+  .next-card { min-height: min(78svh, 720px); }
+  @media (max-width: 639px) { .next-card { min-height: 520px; } }
+  .next-shade {
+    background:
+      linear-gradient(90deg, rgb(10 10 12 / 0.7) 0%, rgb(10 10 12 / 0.35) 45%, rgb(10 10 12 / 0) 75%),
+      linear-gradient(to top, rgb(10 10 12 / 0.75) 0%, rgb(10 10 12 / 0) 55%);
+  }
+</style>

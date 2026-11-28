@@ -100,7 +100,7 @@
     color: #fff;
     transition: transform 0.4s var(--ease-out);
   }
-  .cta:hover .cta-icon { transform: scale(1.06); }
+  .cta:hover .cta-icon, .group:hover .cta .cta-icon { transform: scale(1.06); }
   .cta-dark { background: var(--color-ink); color: #fff; }
   .cta-dark .cta-icon { background: #fff; color: var(--color-ink); }
 
@@ -208,7 +208,7 @@
 
   /* Button arrow slides out to the right and back in from the left. */
   .cta-icon { overflow: hidden; }
-  .cta:hover .cta-icon svg { animation: arrow-through 0.6s var(--ease-out); }
+  .cta:hover .cta-icon svg, .group:hover .cta .cta-icon svg { animation: arrow-through 0.6s var(--ease-out); }
 }
 
 @keyframes arrow-through {
@@ -226,8 +226,8 @@
   .js [data-img-reveal] { clip-path: none; transition: none; }
   .js [data-img-reveal] img, .js [data-hero-photo] img { transform: none !important; transition: none !important; }
   [data-parallax] { transform: none !important; }
-  .cta:hover .cta-icon svg { animation: none; }
-  .cta:hover .cta-icon { transform: none; }
+  .cta:hover .cta-icon svg, .group:hover .cta .cta-icon svg { animation: none; }
+  .cta:hover .cta-icon, .group:hover .cta .cta-icon { transform: none; }
   .zoom img { transition: none; }
   .zoom:hover img, a:focus-visible .zoom img { transform: none; }
   .btn, .cta-icon { transition: none; }

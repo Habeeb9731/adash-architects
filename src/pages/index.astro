@@ -8,7 +8,10 @@ import { CORE_VALUES, FOUNDER_NAME, FOUNDER_TITLE, SITE } from '../data/site';
 import portrait from '../assets/shafeeqIcon.png';
 
 // Four projects for the staggered grid, with the layout of each slot.
-const featured = projects.slice(0, 4);
+const featured = projects
+  .filter((p) => p.featured)
+  .sort((a, b) => a.featured! - b.featured!)
+  .slice(0, 4);
 const slots = [
   { cls: 'md:col-span-4 md:col-start-2', aspect: 'aspect-square', sizes: '(min-width: 768px) 32vw, 92vw' },
   { cls: 'md:col-span-5 md:col-start-7 md:mt-36', aspect: 'aspect-[4/5]', sizes: '(min-width: 768px) 40vw, 92vw' },
@@ -52,8 +55,41 @@ const services = [
     </div>
   </section>
 
+  <!-- Featured projects -->
+  <section class="section" aria-labelledby="projects-heading">
+    <div class="wrap">
+      <div class="flex items-start justify-between gap-6" data-reveal>
+        <h2 id="projects-heading" class="heading" data-split>Featured<br />projects</h2>
+        <p class="eyebrow mt-2 hidden shrink-0 sm:block">Our projects</p>
+      </div>
+
+      <ul class="mt-14 grid gap-x-6 gap-y-14 md:grid-cols-12 lg:mt-20 lg:gap-y-20">
+        {featured.map((project, i) => (
+          <li class={slots[i].cls} data-reveal>
+            <a href={`/projects/${project.slug}/`} class="group block rounded-[8px]">
+              <div class={`zoom relative overflow-hidden rounded-[8px] bg-line ${slots[i].aspect}`} data-img-reveal>
+                <Photo image={project.images[0]} sizes={slots[i].sizes} frameAspect={slots[i].aspect === 'aspect-square' ? 1 : 0.8} />
+              </div>
+              <div class="mt-3 flex items-baseline justify-between gap-4">
+                <h3 class="text-[15px] tracking-[-0.01em] group-hover:underline underline-offset-4">{project.name}</h3>
+                <span class="shrink-0 text-[12px] uppercase tracking-[0.04em] text-muted">{project.type}</span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-16 flex justify-center lg:mt-20">
+        <a href="/projects/" class="cta cta-dark">
+          View all projects
+          <span class="cta-icon"><Icon name="arrow-right" size={16} /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- About -->
-  <section class="section" aria-labelledby="about-heading">
+  <section class="section !pt-0" aria-labelledby="about-heading">
     <div class="wrap">
       <div class="flex items-start justify-between gap-6" data-reveal>
         <h2 id="about-heading" class="heading max-w-[13em]" data-split><span class="inline-block w-[1.1em]" aria-hidden="true"></span>We turn visions into inspiring spaces —</h2>
@@ -90,39 +126,6 @@ const services = [
         </li>
       ))}
     </ul>
-  </section>
-
-  <!-- Featured projects -->
-  <section class="section !pt-0" aria-labelledby="projects-heading">
-    <div class="wrap">
-      <div class="flex items-start justify-between gap-6" data-reveal>
-        <h2 id="projects-heading" class="heading" data-split>Featured<br />projects</h2>
-        <p class="eyebrow mt-2 hidden shrink-0 sm:block">Our projects</p>
-      </div>
-
-      <ul class="mt-14 grid gap-x-6 gap-y-14 md:grid-cols-12 lg:mt-20 lg:gap-y-20">
-        {featured.map((project, i) => (
-          <li class={slots[i].cls} data-reveal>
-            <a href={`/projects/#${project.slug}`} class="group block rounded-[8px]">
-              <div class={`zoom relative overflow-hidden rounded-[8px] bg-line ${slots[i].aspect}`} data-img-reveal>
-                <Photo image={project.image} sizes={slots[i].sizes} frameAspect={slots[i].aspect === 'aspect-square' ? 1 : 0.8} />
-              </div>
-              <div class="mt-3 flex items-baseline justify-between gap-4">
-                <h3 class="text-[15px] tracking-[-0.01em] group-hover:underline underline-offset-4">{project.name}</h3>
-                <span class="shrink-0 text-[12px] uppercase tracking-[0.04em] text-muted">{project.type}</span>
-              </div>
-            </a>
-          </li>
-        ))}
-      </ul>
-
-      <div class="mt-16 flex justify-center lg:mt-20">
-        <a href="/projects/" class="cta cta-dark">
-          View all projects
-          <span class="cta-icon"><Icon name="arrow-right" size={16} /></span>
-        </a>
-      </div>
-    </div>
   </section>
 
   <!-- Core values -->

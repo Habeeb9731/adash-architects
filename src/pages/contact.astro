@@ -10,6 +10,7 @@ const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
 
 const channels = [
   { label: 'Call', value: SITE.phoneDisplay, href: SITE.phoneHref, note: 'Speak to the studio directly.' },
+  { label: 'WhatsApp', value: 'Chat on WhatsApp', href: SITE.whatsappHref, note: 'Message us and we’ll reply on WhatsApp.', external: true },
   { label: 'Email', value: SITE.email, href: `mailto:${SITE.email}`, note: 'Tell us about your project, site and timeline.' },
   { label: 'Visit', value: `${SITE.address.street}, ${SITE.address.city}`, href: mapHref, note: `${SITE.address.region}, ${SITE.address.country}. Opens in Google Maps.`, external: true },
 ];

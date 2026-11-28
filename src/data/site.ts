@@ -11,6 +11,9 @@ export const SITE = {
   phoneDisplay: '+91 9480364510',
   phoneHref: 'tel:+919480364510',
   email: 'info@adasharchitects.com',
+  whatsappHref: `https://wa.me/919480364510?text=${encodeURIComponent(
+    "Hey there, I'm interested in working with Adash Architects on a project. Could we have a chat about it?",
+  )}`,
 } as const;
 
 // TODO: Confirm the founder's name. The live site uses both "Adam Shafeeq Ahmed"

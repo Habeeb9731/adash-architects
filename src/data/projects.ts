@@ -1,7 +1,6 @@
 // All project data and every site photo live in this file.
 // `file` is a name inside /public/images/projects/.
-// To replace a placeholder: add the real photo, point `file` at it, rewrite `alt`
-// to describe the real photo, and set `placeholder: false`.
+// `placeholder: true` marks a stock photo; its alt text then says it is not Adash's work.
 
 export interface SiteImage {
   file: string;
@@ -280,43 +279,14 @@ export const projects: Project[] = [
   },
 ];
 
-// Photos used on the homepage that are not tied to a project.
+// Photos used around the site that are not a project's cover.
 export const siteImages = {
-  hero: {
-    file: 'hero.jpg',
-    alt: 'a modern white and timber house with a pool, under a wide blue sky',
-    placeholder: true,
-  },
-  services: {
-    file: 'services-architecture.jpg',
-    alt: 'a white angular building with a glass facade, seen against a pale sky',
-    placeholder: true,
-  },
-  pairLarge: {
-    file: 'pair-large.jpg',
-    alt: 'a modern house with timber cladding and a landscaped lawn',
-    placeholder: true,
-  },
-  pairSmall: {
-    file: 'pair-small.jpg',
-    alt: 'a white modular building seen against a pale sky',
-    placeholder: true,
-  },
-  feature: {
-    file: 'feature.jpg',
-    alt: 'a dark timber house lit from within, beneath a large tree',
-    placeholder: true,
-  },
+  hero: real('site-hero.jpg', 'the Naval Bambila Residence, a renovated two-storey house with a dark steel carport and stone cladding'),
+  pairLarge: real('site-studio.jpg', 'a bedroom in Akarshan Villa with a low timber bed, floor lamp and reading sofa'),
+  pairSmall: real('site-philosophy.jpg', 'the Kammadi mosque in daylight, with twin white minarets and carved screens'),
+  feature: real('site-feature.jpg', 'the dining area of the Shafi Residence, with timber panelling and pendant lights'),
   // Page heroes. Each inner page uses a different photo from the homepage.
   projectsHero: real('projects-hero.jpg', 'the Kammadi Islamic Center at night, with the lit commercial block beside the twin-minaret mosque'),
-  aboutHero: {
-    file: 'historic-building-renovation.jpg',
-    alt: 'a stone manor house surrounded by trees, reflected in a pond',
-    placeholder: true,
-  },
-  contactHero: {
-    file: 'mixed-use-urban-development.jpg',
-    alt: 'an apartment block with balconies seen from below',
-    placeholder: true,
-  },
+  aboutHero: real('site-about-hero.jpg', 'Medland Specialty Hospital, a multi-storey building with timber and dark glass cladding'),
+  contactHero: real('site-contact-hero.jpg', 'the reception desk and waiting sofa of the Vellora jewellery showroom'),
 } satisfies Record<string, SiteImage>;

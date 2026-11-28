@@ -5,6 +5,7 @@ import Photo from '../../components/Photo.astro';
 import PageHero from '../../components/PageHero.astro';
 import { projects, type Project } from '../../data/projects';
 import manifest from '../../data/image-manifest.json';
+import { statSync } from 'node:fs';
 
 export function getStaticPaths() {
   return projects.map((project, index) => ({ params: { slug: project.slug }, props: { project, index } }));
@@ -34,6 +35,12 @@ for (let i = 0; i < gallery.length; ) {
   else rows.push({ wide: false, images: gallery.slice(i, (i += 2)) });
 }
 const ratio = (file: string) => sizes[file].width / sizes[file].height;
+
+// The ZIP is built by scripts/build-zips.mjs before every build.
+const zipHref = `/downloads/${project.slug}.zip`;
+const zipMb = (() => {
+  try { return (statSync(`public${zipHref}`).size / 1e6).toFixed(1); } catch { return null; }
+})();
 ---
 <Base
   title={`${project.name} | ADASH ARCHITECTS`}
@@ -80,6 +87,7 @@ const ratio = (file: string) => sizes[file].width / sizes[file].height;
         {rows.map((row) =>
           row.wide ? (
             <div
+              data-zoom="gallery"
               class="zoom relative overflow-hidden rounded-[18px] bg-line"
               style={`aspect-ratio: ${Math.max(ratio(row.images[0].file), 4 / 3)}`}
               data-img-reveal
@@ -89,13 +97,29 @@ const ratio = (file: string) => sizes[file].width / sizes[file].height;
           ) : (
             <div class="grid gap-4 md:grid-cols-2 md:gap-6">
               {row.images.map((image) => (
-                <div class="zoom relative aspect-[4/3] overflow-hidden rounded-[18px] bg-line" data-img-reveal>
+                <div class="zoom relative aspect-[4/3] overflow-hidden rounded-[18px] bg-line" data-img-reveal data-zoom="gallery">
                   <Photo image={image} sizes="(min-width: 768px) 46vw, 94vw" />
                 </div>
               ))}
             </div>
           ),
         )}
+      </div>
+    </section>
+  )}
+
+  <!-- Download all images -->
+  {zipMb && (
+    <section class="wrap pb-[72px] lg:pb-[120px]" aria-labelledby="download-heading">
+      <div class="flex flex-col gap-6 rounded-[20px] bg-panel p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div>
+          <h2 id="download-heading" class="text-[clamp(1.3rem,2vw,1.6rem)] tracking-[-0.02em]">Download all images</h2>
+          <p class="mt-1 text-[14px] text-muted">{project.images.length} full-quality photos of {project.name} · ZIP, {zipMb} MB</p>
+        </div>
+        <a href={zipHref} download={`adash-${project.slug}.zip`} class="cta cta-dark self-start sm:self-auto">
+          Download all
+          <span class="cta-icon"><Icon name="download" size={16} /></span>
+        </a>
       </div>
     </section>
   )}

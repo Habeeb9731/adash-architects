@@ -40,4 +40,5 @@ const alt = image.placeholder ? `Placeholder stock photo, not Adash's work: ${im
   decoding={eager ? 'auto' : 'async'}
   fetchpriority={eager ? 'high' : undefined}
   class={`h-full w-full object-cover ${className}`}
+  data-full={`/images/projects/${image.file}`}
 />

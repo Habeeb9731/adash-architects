@@ -150,7 +150,7 @@ const showcaseSpans = ['lg:col-span-6', 'lg:col-span-3', 'lg:col-span-3', 'lg:co
         <div class="lg:col-span-5">
           {steps.map((step, i) => (
             <div id={`step-panel-${i}`} role="tabpanel" aria-labelledby={`step-tab-${i}`} hidden={i !== 0}>
-              <div class="relative aspect-[16/10] overflow-hidden rounded-[18px] bg-line">
+              <div class="relative aspect-[16/10] overflow-hidden rounded-[18px] bg-line" data-zoom="process">
                 <Photo image={step.image} sizes="(min-width: 1024px) 38vw, 94vw" />
               </div>
               <div class="mt-6 max-w-[46ch] space-y-3 text-[14px] leading-relaxed text-muted">

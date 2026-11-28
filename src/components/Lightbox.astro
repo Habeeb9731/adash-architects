@@ -1,0 +1,174 @@
+---
+import Icon from './Icon.astro';
+---
+<!--
+  Full-screen image viewer. Any element with `data-zoom` (wrapping a <Photo>) opens it.
+  Photos sharing the same `data-zoom` value form a set you can step through.
+  Inside: click the photo to zoom in and move to pan; arrows or arrow keys to move;
+  Esc to close; the download button saves the full-quality original.
+-->
+<dialog class="lightbox" aria-label="Image viewer" data-lightbox>
+  <div class="flex h-full flex-col">
+    <div class="flex items-center justify-between gap-4 px-4 py-3 text-white sm:px-6 sm:py-4">
+      <p class="text-[13px] text-white/70" data-lb-count aria-live="polite"></p>
+      <div class="flex items-center gap-2">
+        <a class="lb-btn h-10 gap-2 px-4 text-[14px] font-medium" data-lb-download download>
+          <Icon name="download" size={17} />
+          <span class="hidden sm:inline">Download</span>
+        </a>
+        <button type="button" class="lb-btn size-10" data-lb-close aria-label="Close">
+          <Icon name="x" size={20} />
+        </button>
+      </div>
+    </div>
+
+    <div class="lb-stage relative min-h-0 flex-1" data-lb-stage>
+      <img class="lb-img" alt="" data-lb-img />
+      <button type="button" class="lb-btn lb-nav left-3 sm:left-6" data-lb-prev aria-label="Previous image">
+        <Icon name="chevron-left" size={22} />
+      </button>
+      <button type="button" class="lb-btn lb-nav right-3 sm:right-6" data-lb-next aria-label="Next image">
+        <Icon name="chevron-right" size={22} />
+      </button>
+    </div>
+
+    <p class="mx-auto max-w-[60ch] px-6 py-4 text-center text-[13px] text-white/65" data-lb-caption></p>
+  </div>
+</dialog>
+
+<style>
+  .lightbox {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgb(8 8 9 / 0.96);
+    overscroll-behavior: contain;
+  }
+  .lightbox::backdrop { background: transparent; }
+  .lightbox[open] { animation: lb-in 0.25s ease-out; }
+  @keyframes lb-in { from { opacity: 0; } }
+
+  .lb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.1);
+    color: #fff;
+    transition: background-color 0.2s ease;
+  }
+  .lb-btn:hover { background: rgb(255 255 255 / 0.2); }
+  .lb-nav { position: absolute; top: 50%; width: 44px; height: 44px; transform: translateY(-50%); }
+  .lb-nav[hidden] { display: none; }
+
+  .lb-stage { overflow: hidden; display: grid; place-items: center; }
+  .lb-img {
+    max-width: calc(100% - 32px);
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+    cursor: zoom-in;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .lb-img.is-zoomed { cursor: zoom-out; touch-action: none; transform: scale(2.2); transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform-origin 0.08s linear; }
+
+  /* Photos that open the viewer. */
+  :global([data-zoom]) { cursor: zoom-in; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lightbox[open] { animation: none; }
+    .lb-img, .lb-img.is-zoomed { transition: none; }
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]')!;
+  const img = dialog.querySelector<HTMLImageElement>('[data-lb-img]')!;
+  const count = dialog.querySelector<HTMLElement>('[data-lb-count]')!;
+  const caption = dialog.querySelector<HTMLElement>('[data-lb-caption]')!;
+  const download = dialog.querySelector<HTMLAnchorElement>('[data-lb-download]')!;
+  const prev = dialog.querySelector<HTMLButtonElement>('[data-lb-prev]')!;
+  const next = dialog.querySelector<HTMLButtonElement>('[data-lb-next]')!;
+
+  let set: HTMLElement[] = [];
+  let index = 0;
+  let opener: HTMLElement | null = null;
+
+  const photoOf = (el: HTMLElement) => el.querySelector<HTMLImageElement>('img[data-full]')!;
+
+  const show = (i: number) => {
+    index = (i + set.length) % set.length;
+    const source = photoOf(set[index]);
+    const full = source.dataset.full!;
+    img.classList.remove('is-zoomed');
+    img.src = full;
+    img.alt = source.alt;
+    const text = source.alt.replace(/^Placeholder stock photo, not Adash's work: /, '');
+    caption.textContent = text.charAt(0).toUpperCase() + text.slice(1);
+    count.textContent = set.length > 1 ? `${index + 1} / ${set.length}` : '';
+    download.href = full;
+    download.download = `adash-${full.split('/').pop()}`;
+    prev.hidden = next.hidden = set.length < 2;
+  };
+
+  const open = (el: HTMLElement) => {
+    const group = el.dataset.zoom || 'default';
+    set = [...document.querySelectorAll<HTMLElement>(`[data-zoom="${CSS.escape(group)}"]`)];
+    opener = el;
+    show(set.indexOf(el));
+    dialog.showModal();
+    document.documentElement.style.overflow = 'hidden';
+  };
+
+  dialog.addEventListener('close', () => {
+    document.documentElement.style.overflow = '';
+    img.classList.remove('is-zoomed');
+    opener?.focus();
+  });
+
+  // Photos that open the viewer work with a click, or Enter / Space when focused.
+  document.querySelectorAll<HTMLElement>('[data-zoom]').forEach((el) => {
+    el.tabIndex = 0;
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', `View larger: ${photoOf(el)?.alt ?? 'photo'}`);
+    el.addEventListener('click', () => open(el));
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(el); }
+    });
+  });
+
+  prev.addEventListener('click', () => show(index - 1));
+  next.addEventListener('click', () => show(index + 1));
+  dialog.querySelector('[data-lb-close]')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowRight') show(index + 1);
+  });
+  // Clicking the dark area around the photo closes the viewer.
+  dialog.querySelector('[data-lb-stage]')!.addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) dialog.close();
+  });
+
+  // Zoom: click the photo to zoom in where you clicked; move to pan; click again to zoom out.
+  // Measured against the photo's unzoomed box, so panning stays steady while zoomed.
+  const stage = dialog.querySelector<HTMLElement>('[data-lb-stage]')!;
+  const aim = (e: PointerEvent) => {
+    const box = stage.getBoundingClientRect();
+    const x = ((e.clientX - box.left - img.offsetLeft) / img.offsetWidth) * 100;
+    const y = ((e.clientY - box.top - img.offsetTop) / img.offsetHeight) * 100;
+    img.style.transformOrigin = `${Math.min(Math.max(x, 0), 100)}% ${Math.min(Math.max(y, 0), 100)}%`;
+  };
+  img.addEventListener('click', (e) => {
+    if (!img.classList.contains('is-zoomed')) aim(e as PointerEvent);
+    img.classList.toggle('is-zoomed');
+  });
+  img.addEventListener('pointermove', (e) => {
+    if (img.classList.contains('is-zoomed')) aim(e);
+  });
+</script>

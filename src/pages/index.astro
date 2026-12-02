@@ -83,21 +83,22 @@ const showcaseSpans = ['lg:col-span-6', 'lg:col-span-3', 'lg:col-span-3', 'lg:co
       </div>
 
       <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-        <ul class="flex max-w-[460px] flex-wrap gap-2" aria-label="Services" data-hero-in style="--d: 650ms">
-          {services.map((s) => <li class="chip glass min-h-[38px] border-0 px-4 text-[13px] text-white">{s}</li>)}
+        <!-- Each glass element fades in on its own: a fading parent would switch off their blur until it finished. -->
+        <ul class="flex max-w-[460px] flex-wrap gap-2" aria-label="Services">
+          {services.map((s, i) => <li class="chip glass min-h-[38px] border-0 px-4 text-[13px] text-white" data-hero-in style={`--d: ${650 + i * 50}ms`}>{s}</li>)}
         </ul>
 
-        <div class="hero-strip w-full lg:w-[min(46vw,620px)]" data-hero-strip data-hero-in style="--d: 780ms">
-          <div class="flex items-center gap-3 text-[13px] text-white/85" aria-hidden="true">
+        <div class="hero-strip w-full lg:w-[min(46vw,620px)]" data-hero-strip>
+          <div class="flex items-center gap-3 text-[13px] text-white/85" aria-hidden="true" data-hero-in style="--d: 780ms">
             <span data-strip-now>01</span>
             <span class="relative h-px flex-1 bg-white/30"><span class="strip-bar absolute inset-y-0 left-0 bg-white"></span></span>
             <span data-strip-next>02</span>
           </div>
           <div class="mt-3 overflow-hidden">
             <ul class="flex gap-3" data-strip-track aria-label="Featured projects">
-              {featured.map((p) => (
+              {featured.map((p, i) => (
                 <li class="shrink-0">
-                  <a href={`/projects/${p.slug}/`} class="strip-card glass flex w-[280px] gap-3 rounded-[18px] p-2 sm:w-[300px]">
+                  <a href={`/projects/${p.slug}/`} class="strip-card glass flex w-[280px] gap-3 rounded-[18px] p-2 sm:w-[300px]" data-hero-in style={`--d: ${840 + i * 70}ms`}>
                     <span class="relative block h-[92px] w-[112px] shrink-0 overflow-hidden rounded-[11px] bg-white/10">
                       <Photo image={p.images[0]} sizes="112px" />
                     </span>

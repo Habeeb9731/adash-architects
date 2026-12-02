@@ -1,74 +1,132 @@
 ---
 import Icon from './Icon.astro';
-import { NAV } from '../data/site';
+import Photo from './Photo.astro';
+import { NAV, SITE, officeMapHref } from '../data/site';
+import { projects } from '../data/projects';
 
 const path = Astro.url.pathname.replace(/\/?$/, '/');
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const featured = projects
+  .filter((p) => p.featured)
+  .sort((a, b) => a.featured! - b.featured!)
+  .slice(0, 3);
 ---
-<!-- A floating dark pill, centred at the top of every page. -->
+<!-- A floating black pill, centred at the top of every page. "Menu" drops a full-screen panel. -->
 <header data-header class="site-header pointer-events-none fixed inset-x-0 top-6 z-40 flex justify-center px-4 sm:top-8">
-  <div class="pointer-events-auto relative">
-    <div class="nav-pill flex items-center gap-2 rounded-full py-1.5 pl-5 pr-1.5 text-white">
-      <a href="/" class="inline-flex shrink-0 items-center rounded-[6px]" aria-label="Adash Architects, home">
-        <img src="/images/brand/logo-horizontal-white.png" alt="" width="903" height="319" class="h-7 w-auto" data-header-logo />
-      </a>
+  <div class="nav-pill pointer-events-auto flex items-center rounded-full p-1.5 pl-5 text-white">
+    <a href="/" class="inline-flex shrink-0 items-center rounded-[6px]" aria-label="Adash Architects, home">
+      <img src="/images/brand/logo-horizontal-white.png" alt="" width="903" height="319" class="h-[26px] w-auto" data-header-logo />
+    </a>
+    <span class="mx-4 h-5 w-px bg-white/15 sm:mx-5" aria-hidden="true"></span>
 
-      <nav aria-label="Primary" class="hidden md:block">
-        <ul class="ml-6 mr-3 flex items-center gap-1 text-[14px] font-medium">
-          {NAV.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                aria-current={path === item.href ? 'page' : undefined}
-                class="block rounded-full px-3 py-2 text-white/75 transition-colors hover:text-white aria-[current=page]:text-white aria-[current=page]:bg-white/12"
-              >{item.label}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <a href="/contact/" class="hidden h-9 items-center gap-2 rounded-full bg-white pl-4 pr-1 text-[14px] font-medium text-ink md:inline-flex">
-        Book a call
-        <span class="inline-flex size-7 items-center justify-center rounded-full bg-ink text-white"><Icon name="arrow-up-right" size={15} /></span>
-      </a>
-
+    <div class="flex items-center gap-1.5">
       <button
         type="button"
-        class="group ml-4 inline-flex size-9 items-center justify-center rounded-full bg-white text-ink md:hidden"
-        data-nav-toggle
+        class="menu-btn group inline-flex h-10 items-center gap-2.5 rounded-full bg-white/[0.08] pl-4 pr-[18px] text-[14px] font-medium transition-colors hover:bg-white/[0.15]"
+        data-menu-open
         aria-expanded="false"
-        aria-controls="mobile-nav"
-        aria-label="Open menu"
+        aria-controls="site-menu"
       >
-        <span class="inline-flex group-aria-expanded:hidden"><Icon name="menu" size={18} /></span>
-        <span class="hidden group-aria-expanded:inline-flex"><Icon name="x" size={18} /></span>
+        <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
+        Menu
       </button>
-    </div>
 
-    <div
-      id="mobile-nav"
-      hidden
-      class="nav-pill absolute left-1/2 top-[calc(100%+8px)] w-[min(calc(100vw-32px),340px)] -translate-x-1/2 rounded-[22px] p-3 text-white md:hidden"
-    >
-      <nav aria-label="Mobile">
-        <ul>
-          {NAV.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                aria-current={path === item.href ? 'page' : undefined}
-                class="block rounded-[12px] px-3 py-3 text-[22px] font-medium tracking-[-0.03em] hover:bg-white/10 aria-[current=page]:bg-white/12"
-              >{item.label}</a>
-            </li>
-          ))}
-        </ul>
-        <a href="/contact/" class="cta mt-3 w-full justify-between">
-          Book a call
-          <span class="cta-icon"><Icon name="arrow-up-right" size={16} /></span>
-        </a>
-      </nav>
+      <a href="/contact/" class="hidden h-10 items-center gap-2.5 rounded-full bg-white pl-[18px] pr-1 text-[14px] font-medium text-ink transition-colors hover:bg-white/90 sm:inline-flex">
+        Book a call
+        <span class="inline-flex size-8 items-center justify-center rounded-full bg-ink text-white"><Icon name="arrow-up-right" size={15} /></span>
+      </a>
+      <!-- On phones, a direct call is quicker than the contact page. -->
+      <a href={SITE.phoneHref} class="inline-flex h-10 items-center gap-2.5 rounded-full bg-white pl-4 pr-1 text-[14px] font-medium text-ink sm:hidden">
+        Call
+        <span class="inline-flex size-8 items-center justify-center rounded-full bg-ink text-white"><Icon name="arrow-up-right" size={15} /></span>
+      </a>
     </div>
   </div>
 </header>
+
+<!-- The drop-down menu. -->
+<div id="site-menu" class="site-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden data-menu>
+  <div class="wrap flex min-h-full flex-col pb-8 pt-6 sm:pt-8">
+    <div class="flex items-center justify-between">
+      <a href="/" class="inline-flex rounded-[6px]" aria-label="Adash Architects, home">
+        <img src="/images/brand/logo-horizontal-white.png" alt="" width="903" height="319" class="h-8 w-auto" />
+      </a>
+      <button
+        type="button"
+        class="inline-flex h-11 items-center gap-2 rounded-full bg-white/10 pl-4 pr-1.5 text-[14px] font-medium transition-colors hover:bg-white/20"
+        data-menu-close
+      >
+        Close
+        <span class="inline-flex size-8 items-center justify-center rounded-full bg-white text-ink"><Icon name="x" size={16} /></span>
+      </button>
+    </div>
+
+    <div class="mt-12 grid flex-1 gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-6">
+      <nav aria-label="Primary" class="lg:col-span-7">
+        <ul class="menu-links">
+          {NAV.map((item, i) => (
+            <li class="menu-item" style={`--i: ${i}`}>
+              <a
+                href={item.href}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+                data-here={path === item.href ? '' : undefined}
+                class="menu-link group flex items-baseline gap-5 border-b border-white/12 py-3 sm:gap-8 sm:py-4"
+              >
+                <span class="w-7 shrink-0 text-[13px] text-white/45">{String(i + 1).padStart(2, '0')}</span>
+                <span class="text-[clamp(2.4rem,6.4vw,5.25rem)] leading-[1.02] tracking-[-0.045em]">{item.label}</span>
+                <span class="ml-auto self-center opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 -translate-x-2 group-aria-[current=page]:opacity-100 group-aria-[current=page]:translate-x-0">
+                  <Icon name="arrow-up-right" size={28} />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="menu-item hidden lg:col-span-4 lg:col-start-9 lg:block" style="--i: 4">
+        <p class="eyebrow text-white/50">Featured work</p>
+        <ul class="mt-5 space-y-3">
+          {featured.map((p) => (
+            <li>
+              <a href={`/projects/${p.slug}/`} class="group flex items-center gap-4 rounded-[16px] p-2 transition-colors hover:bg-white/8">
+                <span class="zoom relative block h-[76px] w-[104px] shrink-0 overflow-hidden rounded-[11px] bg-white/10">
+                  <Photo image={p.images[0]} sizes="104px" />
+                </span>
+                <span class="min-w-0">
+                  <span class="block text-[16px] leading-snug">{p.name}</span>
+                  <span class="mt-1 block text-[12px] text-white/55">{p.type}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="menu-item mt-14 grid gap-8 border-t border-white/12 pt-8 text-[14px] sm:grid-cols-2 lg:grid-cols-4" style="--i: 5">
+      {SITE.offices.map((o) => (
+        <div>
+          <p class="eyebrow text-white/50">{o.city} office</p>
+          <a href={officeMapHref(o)} target="_blank" rel="noopener" class="mt-3 inline-block rounded-[4px] text-white/85 hover:text-white hover:underline underline-offset-4">{o.area}, {o.city}, {o.region}</a>
+        </div>
+      ))}
+      <div>
+        <p class="eyebrow text-white/50">Get in touch</p>
+        <ul class="mt-3 space-y-1 text-white/85">
+          <li><a href={SITE.phoneHref} class="rounded-[4px] hover:text-white hover:underline underline-offset-4">{SITE.phoneDisplay}</a></li>
+          <li><a href={SITE.whatsappHref} target="_blank" rel="noopener" class="rounded-[4px] hover:text-white hover:underline underline-offset-4">WhatsApp</a></li>
+          <li><a href={`mailto:${SITE.email}`} class="break-all rounded-[4px] hover:text-white hover:underline underline-offset-4">{SITE.email}</a></li>
+        </ul>
+      </div>
+      <div class="lg:justify-self-end lg:self-end">
+        <a href="/contact/" class="cta">
+          Start a project
+          <span class="cta-icon"><Icon name="arrow-right" size={16} /></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
 
 <style>
   /* Drops in on load, hides while scrolling down, and always shows when it has keyboard focus. */
@@ -82,26 +140,107 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
   }
   .nav-pill {
     background: #0a0a0b;
-    box-shadow: 0 12px 32px -14px rgb(0 0 0 / 0.55);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06), 0 14px 36px -14px rgb(0 0 0 / 0.6);
+  }
+
+  /* Two-line menu icon; the short line slides out to full width on hover. */
+  .menu-lines { display: inline-flex; flex-direction: column; gap: 4px; width: 16px; }
+  .menu-lines span { height: 1.5px; width: 100%; border-radius: 2px; background: currentColor; transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+  .menu-lines span:last-child { width: 60%; }
+  .menu-btn:hover .menu-lines span:last-child, .menu-btn:focus-visible .menu-lines span:last-child { width: 100%; }
+
+  /* The panel grows out of the Menu button (its position is set in the script below),
+     then its contents rise in one after another. Closing shrinks it back into the button. */
+  .site-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #0a0a0b;
+    color: #fff;
+    clip-path: inset(var(--from-t, 0) var(--from-r, 0) var(--from-b, 100%) var(--from-l, 0) round 20px);
+    transition: clip-path 0.75s cubic-bezier(0.76, 0, 0.24, 1);
+  }
+  .site-menu.is-open { clip-path: inset(0 0 0 0 round 0px); }
+  .menu-item {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .site-menu.is-open .menu-item {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(0.3s + var(--i, 0) * 0.06s);
+  }
+  /* Hovering one link quietens the others. */
+  .menu-links:hover .menu-link { color: rgb(255 255 255 / 0.4); }
+  .menu-links .menu-link { transition: color 0.3s ease; }
+  .menu-links .menu-link:hover, .menu-links .menu-link:focus-visible { color: #fff; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-menu, .menu-item { transition: none; }
   }
 </style>
 
 <script>
-  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
-  const panel = document.getElementById('mobile-nav');
-  if (toggle && panel) {
-    const set = (open: boolean) => {
-      panel.hidden = !open;
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+  const closeBtn = document.querySelector<HTMLButtonElement>('[data-menu-close]');
+
+  if (menu && openBtn && closeBtn) {
+    const root = document.documentElement;
+    const focusables = () => [...menu.querySelectorAll<HTMLElement>('a[href], button')];
+
+    // Start (and end) the panel at the Menu button's exact position and size.
+    const fromButton = () => {
+      const box = openBtn.getBoundingClientRect();
+      menu.style.setProperty('--from-t', `${box.top}px`);
+      menu.style.setProperty('--from-r', `${window.innerWidth - box.right}px`);
+      menu.style.setProperty('--from-b', `${window.innerHeight - box.bottom}px`);
+      menu.style.setProperty('--from-l', `${box.left}px`);
     };
-    toggle.addEventListener('click', () => set(panel.hidden));
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !panel.hidden) { set(false); toggle.focus(); }
+
+    const open = () => {
+      fromButton();
+      menu.hidden = false;
+      openBtn.setAttribute('aria-expanded', 'true');
+      root.style.overflow = 'hidden';
+      requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('is-open')));
+      closeBtn.focus({ preventScroll: true });
+    };
+
+    const close = () => {
+      fromButton();
+      menu.classList.remove('is-open');
+      openBtn.setAttribute('aria-expanded', 'false');
+      root.style.overflow = '';
+      const hide = () => { if (!menu.classList.contains('is-open')) menu.hidden = true; };
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) hide();
+      else menu.addEventListener('transitionend', function done(e) {
+        if (e.target !== menu) return;
+        menu.removeEventListener('transitionend', done);
+        hide();
+      });
+      openBtn.focus({ preventScroll: true });
+    };
+
+    openBtn.addEventListener('click', open);
+    closeBtn.addEventListener('click', close);
+    menu.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      // Keep keyboard focus inside the menu while it is open.
+      if (e.key === 'Tab') {
+        const items = focusables();
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
     });
-    document.addEventListener('click', (e) => {
-      const t = e.target as Node;
-      if (!panel.hidden && !panel.contains(t) && !toggle.contains(t)) set(false);
-    });
+    // A link to the exact page you are already on just closes the menu.
+    menu.querySelectorAll<HTMLAnchorElement>('a[data-here]').forEach((a) =>
+      a.addEventListener('click', (e) => { e.preventDefault(); close(); }),
+    );
   }
 </script>

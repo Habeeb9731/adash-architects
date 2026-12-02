@@ -91,13 +91,13 @@ const localBusiness = {
           take(img);
           e.viewTransition.finished.finally(function () { img.classList.remove('vt-project'); });
         });
-        // Pre-render a case study the moment its link is pointed at, touched or focused, so the page
-        // and its large hero photo are ready before the click and the transition starts without a
-        // pause. Only the two most recent are kept, so sweeping across the grid stays light.
+        // Pre-render a case study when a mouse rests on its link (or it gets keyboard focus), so the
+        // page and its large hero photo are ready before the click and the transition starts without a
+        // pause. Touch is skipped: fingers brush cards while scrolling, and those background downloads
+        // would slow the photos being viewed. Only the two most recent are kept.
         var warmed = [];
-        var warm = function (e) {
-          var link = e.target.closest && e.target.closest('a[href]');
-          if (!link || !HTMLScriptElement.supports || !HTMLScriptElement.supports('speculationrules')) return;
+        var warm = function (link) {
+          if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('speculationrules')) return;
           var url = new URL(link.href, location.href);
           if (url.origin !== location.origin || !caseStudy.test(url.pathname) || url.pathname === location.pathname) return;
           if (warmed.some(function (w) { return w.path === url.pathname; })) return;
@@ -108,9 +108,17 @@ const localBusiness = {
           warmed.push({ path: url.pathname, el: rules });
           if (warmed.length > 2) warmed.shift().el.remove();
         };
-        document.addEventListener('pointerover', warm, { passive: true });
-        document.addEventListener('touchstart', warm, { passive: true });
-        document.addEventListener('focusin', warm);
+        var hoverTimer = 0;
+        document.addEventListener('pointerover', function (e) {
+          if (e.pointerType !== 'mouse') return;
+          var link = e.target.closest && e.target.closest('a[href]');
+          clearTimeout(hoverTimer);
+          if (link) hoverTimer = setTimeout(function () { warm(link); }, 120);
+        }, { passive: true });
+        document.addEventListener('focusin', function (e) {
+          var link = e.target.closest && e.target.closest('a[href]');
+          if (link) warm(link);
+        });
         // Back/forward restored from cache keeps the old names; clear them.
         window.addEventListener('pageshow', function (e) {
           if (e.persisted) document.querySelectorAll('img.vt-project').forEach(function (img) { img.classList.remove('vt-project'); });

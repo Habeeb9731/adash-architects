@@ -135,6 +135,9 @@ const featured = projects
   :global(.js.is-loaded) .site-header { opacity: 1; transform: none; transition-delay: 0.15s; }
   :global(.js.is-loaded) .site-header:global(.is-hidden) { opacity: 0; transform: translateY(-150%); transition-delay: 0s; }
   :global(.js.is-loaded) .site-header:focus-within { opacity: 1; transform: none; }
+  /* After a page transition the nav is already in place: no drop-in, it simply stays put. */
+  .site-header { view-transition-name: site-header; }
+  :global(.vt-nav) .site-header { opacity: 1; transform: none; transition-delay: 0s; }
   @media (prefers-reduced-motion: reduce) {
     :global(.js) .site-header { transition: none; opacity: 1; transform: none; }
   }

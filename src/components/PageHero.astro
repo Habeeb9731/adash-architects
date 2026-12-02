@@ -10,12 +10,15 @@ interface Props {
   intro?: string;
   /** CSS object-position for the photo. */
   focus?: string;
+  /** Case studies: the clicked project photo grows into this hero (see Base.astro). */
+  morph?: boolean;
 }
-const { image, title, label, intro, focus = 'center' } = Astro.props;
+const { image, title, label, intro, focus = 'center', morph = false } = Astro.props;
 ---
 <!-- Full-screen photo hero for inner pages. Extra content (buttons, cards) goes in the slots. -->
-<section class="page-hero panel relative isolate mt-3 overflow-hidden bg-ink text-white sm:mt-4" aria-labelledby="page-title">
-  <div class="absolute inset-0 -z-10 overflow-hidden">
+<section class="page-hero panel relative isolate mt-3 overflow-hidden bg-ink text-white sm:mt-4" aria-labelledby="page-title" data-morph={morph ? '' : undefined}>
+  <!-- On case studies the photo and its shade together are what the clicked project photo grows into. -->
+  <div class:list={['absolute inset-0 -z-10 overflow-hidden', morph && 'vt-project']}>
     <div class="absolute inset-0" data-parallax="hero" data-hero-photo>
       <Photo image={image} sizes="100vw" eager class="page-hero-img" />
     </div>
@@ -39,6 +42,8 @@ const { image, title, label, intro, focus = 'center' } = Astro.props;
 <style define:vars={{ focus }}>
   .page-hero { height: calc(88svh - 16px); min-height: 540px; max-height: 900px; }
   .page-hero :global(.page-hero-img) { object-position: var(--focus); }
+  /* Case study heroes skip the settle zoom, so the photo is still once the transition lands. */
+  .page-hero[data-morph] :global(.page-hero-img) { transform: none !important; }
   .page-hero-shade {
     background:
       linear-gradient(to bottom, rgb(10 10 12 / 0.55) 0, rgb(10 10 12 / 0.15) 24%, rgb(10 10 12 / 0.25) 50%, rgb(10 10 12 / 0.82) 100%),

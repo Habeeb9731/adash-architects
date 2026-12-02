@@ -47,7 +47,7 @@ const zipMb = (() => {
   description={`${project.name}: ${project.subtitle}. A project by Adash Architects.`}
   overHero
 >
-  <PageHero image={cover} title={project.name} label={`Project ${pad(index + 1)} / ${pad(projects.length)}`} intro={project.subtitle.split(/\s*\|\s*/).join(' · ')}>
+  <PageHero morph image={cover} title={project.name} label={`Project ${pad(index + 1)} / ${pad(projects.length)}`} intro={project.subtitle.split(/\s*\|\s*/).join(' · ')}>
     <a href="/projects/" class="cta mt-8">
       All projects
       <span class="cta-icon"><Icon name="arrow-right" size={16} class="rotate-180" /></span>

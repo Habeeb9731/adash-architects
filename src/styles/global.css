@@ -22,6 +22,37 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* ---- Page transitions ----
+   Opening a project grows the clicked photo into the case study's hero photo
+   (the script in Base.astro names the two photos "project"). Everything else
+   cross-fades quickly. Browsers without view transitions just load the page. */
+@view-transition { navigation: auto; }
+.vt-project { view-transition-name: project; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.35s; }
+::view-transition-group(project) {
+  animation-duration: 0.75s;
+  animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+  border-radius: 20px;
+  overflow: clip;
+}
+::view-transition-old(project),
+::view-transition-new(project) {
+  height: 100%;
+  object-fit: cover;
+  /* A quick swap between the small and large photo, so they barely overlap. */
+  animation-duration: 0.3s;
+  animation-timing-function: ease-out;
+}
+/* While the photo grows, the case study's hero card is empty; hide its black background
+   so it does not show up ahead of the photo. */
+.vt-running .page-hero[data-morph] { background: transparent; }
+/* The nav stays above the growing photo. */
+::view-transition-group(site-header) { z-index: 2; animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

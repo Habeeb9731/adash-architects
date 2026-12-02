@@ -58,6 +58,12 @@ if (reduced) {
     });
   });
 
+  // A page rendered ahead of time (see the speculation rules in Base.astro) waits until it is shown.
+  const shown = document.prerendering
+    ? new Promise((r) => document.addEventListener('prerenderingchange', r, { once: true }))
+    : Promise.resolve();
+  // After a page transition, the hero text arrives once the photo has landed (see Base.astro).
+  const landed = shown.then(() => (window as Window & { __pageTransition?: Promise<unknown> }).__pageTransition);
   if ('IntersectionObserver' in window) {
     // A fully clipped photo frame never counts as intersecting, so photo frames are
     // triggered by their (unclipped) parent instead of by themselves.
@@ -74,7 +80,8 @@ if (reduced) {
         }
       }
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0 });
-    targets.forEach((_, trigger) => io.observe(trigger));
+    // Scroll reveals (including the hero title) also wait for a page transition to land.
+    landed.then(() => targets.forEach((_, trigger) => io.observe(trigger)));
   } else {
     watched.forEach((el) => el.classList.add('is-in'));
   }
@@ -88,6 +95,7 @@ if (reduced) {
   Promise.all([
     Promise.race([ready, new Promise((r) => setTimeout(r, 600))]),
     new Promise((r) => setTimeout(r, introDelay)),
+    landed,
   ]).then(() => {
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-loaded')));
   });

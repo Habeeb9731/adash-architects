@@ -49,6 +49,73 @@ const localBusiness = {
           setTimeout(function () { document.documentElement.classList.remove('intro'); }, 4000);
         }
       } catch (e) {}
+
+      // Project photo transitions (styles in global.css). Only one element per page may
+      // carry the "project" name, so it is given to the photo that was clicked.
+      (function () {
+        // Resolves once any page transition has landed, so the hero text can wait for it (motion.ts).
+        window.__pageTransition = new Promise(function (resolve) {
+          if (!('onpagereveal' in window)) return resolve();
+          setTimeout(resolve, 1500);
+          window.addEventListener('pagereveal', function (e) {
+            if (e.viewTransition) e.viewTransition.finished.then(resolve, resolve);
+            else resolve();
+          }, { once: true });
+        });
+        var caseStudy = /^\/projects\/[^/]+\/$/;
+        var take = function (el) {
+          document.querySelectorAll('.vt-project').forEach(function (other) { other.classList.remove('vt-project'); });
+          if (el) el.classList.add('vt-project');
+        };
+        // Opening a project: name the photo inside the clicked link.
+        document.addEventListener('click', function (e) {
+          var link = e.target.closest && e.target.closest('a[href]');
+          if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          var url = new URL(link.href, location.href);
+          if (url.origin !== location.origin || !caseStudy.test(url.pathname) || url.pathname === location.pathname) return;
+          var img = link.querySelector('img[data-full]');
+          if (img) take(img);
+        });
+        // Coming back from a case study: the hero shrinks into that project's card, if it is here.
+        window.addEventListener('pagereveal', function (e) {
+          if (e.viewTransition) {
+            var root = document.documentElement;
+            root.classList.add('vt-nav', 'vt-running');
+            e.viewTransition.finished.finally(function () { root.classList.remove('vt-running'); });
+          }
+          if (!e.viewTransition || !window.navigation || !navigation.activation || !navigation.activation.from) return;
+          var from = new URL(navigation.activation.from.url).pathname;
+          if (!caseStudy.test(from) || location.pathname === from) return;
+          var img = document.querySelector('a[href="' + from + '"] img[data-full]');
+          if (!img) return;
+          take(img);
+          e.viewTransition.finished.finally(function () { img.classList.remove('vt-project'); });
+        });
+        // Pre-render a case study the moment its link is pointed at, touched or focused, so the page
+        // and its large hero photo are ready before the click and the transition starts without a
+        // pause. Only the two most recent are kept, so sweeping across the grid stays light.
+        var warmed = [];
+        var warm = function (e) {
+          var link = e.target.closest && e.target.closest('a[href]');
+          if (!link || !HTMLScriptElement.supports || !HTMLScriptElement.supports('speculationrules')) return;
+          var url = new URL(link.href, location.href);
+          if (url.origin !== location.origin || !caseStudy.test(url.pathname) || url.pathname === location.pathname) return;
+          if (warmed.some(function (w) { return w.path === url.pathname; })) return;
+          var rules = document.createElement('script');
+          rules.type = 'speculationrules';
+          rules.textContent = JSON.stringify({ prerender: [{ source: 'list', urls: [url.pathname], eagerness: 'immediate' }] });
+          document.head.appendChild(rules);
+          warmed.push({ path: url.pathname, el: rules });
+          if (warmed.length > 2) warmed.shift().el.remove();
+        };
+        document.addEventListener('pointerover', warm, { passive: true });
+        document.addEventListener('touchstart', warm, { passive: true });
+        document.addEventListener('focusin', warm);
+        // Back/forward restored from cache keeps the old names; clear them.
+        window.addEventListener('pageshow', function (e) {
+          if (e.persisted) document.querySelectorAll('img.vt-project').forEach(function (img) { img.classList.remove('vt-project'); });
+        });
+      })();
     </script>
     <title>{title}</title>
     <meta name="description" content={description} />

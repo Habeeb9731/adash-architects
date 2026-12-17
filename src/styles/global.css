@@ -58,6 +58,10 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
+  /* Lenis does its own easing; native smooth scrolling would fight it. */
+  html.lenis {
+    scroll-behavior: auto;
+  }
   body {
     background: var(--color-page);
     color: var(--color-ink);

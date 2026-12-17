@@ -45,7 +45,7 @@ const featured = projects
 </header>
 
 <!-- The drop-down menu. -->
-<div id="site-menu" class="site-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden data-menu>
+<div id="site-menu" class="site-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden data-menu data-lenis-prevent>
   <div class="wrap flex min-h-full flex-col pb-8 pt-6 sm:pt-8">
     <div class="flex items-center justify-between">
       <a href="/" class="inline-flex rounded-[6px]" aria-label="Adash Architects, home">
@@ -209,6 +209,7 @@ const featured = projects
       menu.hidden = false;
       openBtn.setAttribute('aria-expanded', 'true');
       root.style.overflow = 'hidden';
+      (window as Window & { __lenis?: { stop(): void } }).__lenis?.stop();
       requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('is-open')));
       closeBtn.focus({ preventScroll: true });
     };
@@ -218,6 +219,7 @@ const featured = projects
       menu.classList.remove('is-open');
       openBtn.setAttribute('aria-expanded', 'false');
       root.style.overflow = '';
+      (window as Window & { __lenis?: { start(): void } }).__lenis?.start();
       const hide = () => { if (!menu.classList.contains('is-open')) menu.hidden = true; };
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) hide();
       else menu.addEventListener('transitionend', function done(e) {

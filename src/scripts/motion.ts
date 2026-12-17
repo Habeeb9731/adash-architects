@@ -8,6 +8,9 @@
 //   data-hero-in      hero content that arrives in sequence on load (--d sets the delay)
 //   data-parallax     photo layer that drifts slower than the page ("hero" or a number)
 
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
+
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
 
@@ -46,6 +49,19 @@ if (reduced) {
   watched.forEach((el) => el.classList.add('is-in'));
   root.classList.add('is-loaded');
 } else {
+  // Smooth, eased wheel and trackpad scrolling. Touch keeps native scrolling. Overlays (menu,
+  // image viewer) pause it through window.__lenis and scroll themselves (data-lenis-prevent).
+  const lenis = new Lenis({ autoRaf: true, lerp: 0.1, anchors: true });
+  (window as Window & { __lenis?: Lenis }).__lenis = lenis;
+  // Hold still while the logo intro plays.
+  if (root.classList.contains('intro')) {
+    lenis.stop();
+    const watch = new MutationObserver(() => {
+      if (!root.classList.contains('intro')) { lenis.start(); watch.disconnect(); }
+    });
+    watch.observe(root, { attributes: true, attributeFilter: ['class'] });
+  }
+
   document.querySelectorAll<HTMLElement>('[data-split]').forEach(split);
   document.querySelectorAll<HTMLElement>('[data-stagger]').forEach((list) => {
     [...list.children].forEach((child, i) => (child as HTMLElement).style.setProperty('--i', String(i)));

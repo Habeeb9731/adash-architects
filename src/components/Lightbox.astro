@@ -7,7 +7,7 @@ import Icon from './Icon.astro';
   Inside: click the photo to zoom in and move to pan; arrows or arrow keys to move;
   Esc to close; the download button saves the full-quality original.
 -->
-<dialog class="lightbox" aria-label="Image viewer" data-lightbox>
+<dialog class="lightbox" aria-label="Image viewer" data-lightbox data-lenis-prevent>
   <div class="flex h-full flex-col">
     <div class="flex items-center justify-between gap-4 px-4 py-3 text-white sm:px-6 sm:py-4">
       <p class="text-[13px] text-white/70" data-lb-count aria-live="polite"></p>
@@ -124,10 +124,12 @@ import Icon from './Icon.astro';
     show(set.indexOf(el));
     dialog.showModal();
     document.documentElement.style.overflow = 'hidden';
+    (window as Window & { __lenis?: { stop(): void } }).__lenis?.stop();
   };
 
   dialog.addEventListener('close', () => {
     document.documentElement.style.overflow = '';
+    (window as Window & { __lenis?: { start(): void } }).__lenis?.start();
     img.classList.remove('is-zoomed');
     opener?.focus();
   });
